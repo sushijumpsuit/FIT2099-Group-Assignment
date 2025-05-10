@@ -54,6 +54,20 @@ public class Application {
         Player player = new Player("Farmer", '@', 100);
         world.addPlayer(player, gameMap.at(23, 10));
 
+
+        player.addItemToInventory(new Seed("Inheritree Seed", new Inheritree()));
+        player.addItemToInventory(new Seed("Bloodrose Seed",  new Bloodrose()));
+
+
+
+        // Add a Spirit Goat (non-hostile; 50 hitpoints, symbol 'y')
+        SpiritGoat goat = new SpiritGoat();
+        gameMap.at(23, 14).addActor(goat);
+
+        // Add an Omen Sheep (non-hostile; 75 hitpoints, symbol 'm')
+        OmenSheep sheep = new OmenSheep();
+        gameMap.at(23, 13).addActor(sheep);
+
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());
 
