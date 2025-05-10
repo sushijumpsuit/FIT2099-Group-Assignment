@@ -1,13 +1,14 @@
 package game;
 
 import edu.monash.fit2099.engine.positions.Ground;
+import game.Status;
 
 /**
- * A class representing the soil in the valley
- * @author Adrian Kristanto
+ * Soil supports planting.
  */
 public class Soil extends Ground {
     public Soil() {
         super('.', "Soil");
+        addCapability(Status.PLANTABLE_SOIL);
     }
 }
