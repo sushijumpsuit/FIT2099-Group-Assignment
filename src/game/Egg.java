@@ -5,23 +5,53 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 
 public class Egg extends Item implements Eatable {
-    private final int healthBoost = 10;
+    private final int healthBoost;
+    private final int initialHatchCounter;
+    private int hatchCounter;
+    private Actor hatchResult;
 
     /***
      * Constructor
      */
-    public Egg() {
-        super("Egg", '0', true);
+    public Egg(String name, Actor hatchResult, int hatchCounter, int healthBoost) {
+        super(name, '0', true);
+        this.hatchResult = hatchResult;
+        this.initialHatchCounter = hatchCounter;
+        this.hatchCounter = hatchCounter;
+        this.healthBoost = healthBoost;
     }
 
-
-//    @Override
-//    public ActionList allowableActions(Location location) {
-//        return super.allowableActions(location);
-//    }
+    public void hatch(Location currentLocation) {
+        if (hatchCounter > 0) {
+            hatchCounter--;
+            if (hatchCounter == 0 && hatchResult != null) {
+                if (!currentLocation.containsAnActor()) {
+                    currentLocation.addActor(hatchResult);
+                } else {
+                    for (Exit exit : currentLocation.getExits()) {
+                        if (!exit.getDestination().containsAnActor()
+                                && exit.getDestination().canActorEnter(hatchResult)
+                        ) {
+                            currentLocation.addActor(hatchResult);
+                            break;
+                        }
+                    }
+                }
+                currentLocation.removeItem(this);
+                hatchCounter = initialHatchCounter;
+                System.out.println("egg is hatched");
+            }
+        }
+    }
+    @Override
+    public void tick(Location currentLocation) {
+        hatch(currentLocation);
+    }
 
     @Override
     public ActionList allowableActions(Actor actor, GameMap map) {
@@ -29,10 +59,6 @@ public class Egg extends Item implements Eatable {
         actions.add(new EatAction(this));
         return actions;
     }
-
-//    public Actor hatch() {
-//        return null;
-//    }
 
     @Override
     public String eaten(Actor eater) {
