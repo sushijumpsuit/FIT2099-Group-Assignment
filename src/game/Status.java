@@ -12,5 +12,7 @@ public enum Status {
     CURABLE_SPIRIT,      // a SpiritGoat can be cured
     CURABLE_SHEEP   ,
     SEED,
-    PLANTABLE_SOIL
+    PLANTABLE_SOIL,
+
+    BLESSED_BY_GRACE,
 }
