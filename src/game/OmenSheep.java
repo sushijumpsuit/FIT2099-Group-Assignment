@@ -4,12 +4,12 @@ import edu.monash.fit2099.engine.actions.*;
 import edu.monash.fit2099.engine.positions.*;
 import edu.monash.fit2099.engine.displays.Display;
 
-import java.util.Map;
 
-
-public class OmenSheep extends Actor implements Curable {
+public class OmenSheep extends Actor implements Curable, LayEgg {
     private final NPCController controller = new StandardNPCController();
     private int rotTimer = 15;
+    private final int initialEggLayingCounter = 7;  // Lay an egg every 7 turns
+    private int eggLayingCounter = initialEggLayingCounter;
 
     public OmenSheep() {
         super("Omen Sheep", 'm', 75);
@@ -20,6 +20,12 @@ public class OmenSheep extends Actor implements Curable {
 
     @Override
     public Action playTurn(ActionList actions, Action last, GameMap map, Display display) {
+        Location location = map.locationOf(this);
+        Egg egg = layEgg();
+        if (egg != null) {
+            location.addItem(egg);
+        }
+
         if (--rotTimer <= 0) {
             map.removeActor(this);
             return new DoNothingAction();
@@ -50,5 +56,17 @@ public class OmenSheep extends Actor implements Curable {
             list.add(new AttackAction(this, dir));
         }
         return list;
+    }
+
+    @Override
+    public Egg layEgg() {
+        // Egg laying logic
+        eggLayingCounter--;
+        if (eggLayingCounter <= 0) {
+            eggLayingCounter = initialEggLayingCounter;  // Reset counter
+            // Create and place an egg
+            return(new Egg("Omen Sheep Egg", new OmenSheep(), 3, 10));
+        }
+        return null;
     }
 }
