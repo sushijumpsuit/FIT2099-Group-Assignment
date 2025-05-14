@@ -5,9 +5,9 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 
 public class EatAction extends Action {
-    private final Eatable food;
+    private final Edible food;
 
-    public EatAction(Eatable food) {
+    public EatAction(Edible food) {
         this.food = food;
     }
 
