@@ -9,7 +9,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 
-public class Egg extends Item implements Eatable {
+public class Egg extends Item implements Edible {
     private final int healthBoost;
     private final int initialHatchCounter;
     private int hatchCounter;
