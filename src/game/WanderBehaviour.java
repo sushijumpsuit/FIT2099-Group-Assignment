@@ -11,12 +11,12 @@ import java.util.Random;
 
 public class WanderBehaviour implements Behaviour {
 
-    private final int priority = BehaviourPriority.WANDER.getValue();
+    //private final int priority = BehaviourPriority.WANDER.getValue();
     private final Random rand = new Random();
 
-    public int order() {
-        return priority;
-    }
+   // public int order() {
+    //return priority;
+    //}
 
     @Override
     public Action getAction(Actor actor, GameMap map) {
