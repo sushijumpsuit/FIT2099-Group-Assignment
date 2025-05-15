@@ -5,11 +5,11 @@ import edu.monash.fit2099.engine.positions.*;
 import edu.monash.fit2099.engine.displays.Display;
 
 
-public class OmenSheep extends Actor implements Curable, LayEgg {
+public class OmenSheep extends Actor implements Curable, Hatchable {
     private final NPCController controller = new StandardNPCController();
     private int rotTimer = 15;
-    private final int initialEggLayingCounter = 7;  // Lay an egg every 7 turns
-    private int eggLayingCounter = initialEggLayingCounter;
+    private int gameTurn = 7;  // Lay an egg every 7 turns
+    private int eggLayingCounter = 3;
 
     public OmenSheep() {
         super("Omen Sheep", 'm', 75);
@@ -44,6 +44,29 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
     }
 
     @Override
+    public void hatchTo(Location currentLocation) {
+
+        if (eggLayingCounter > 0) {
+            eggLayingCounter--;
+            if (eggLayingCounter == 0) {
+                if (!currentLocation.containsAnActor()) {
+                    currentLocation.addActor(this);
+                } else {
+                    for (Exit exit : currentLocation.getExits()) {
+                        if (!exit.getDestination().containsAnActor()
+                                && exit.getDestination().canActorEnter(this)
+                        ) {
+                            currentLocation.addActor(this);
+                            break;
+                        }
+                    }
+                }
+                eggLayingCounter = 3;
+            }
+        }
+    }
+
+    @Override
     public ActionList allowableActions(Actor other, String dir, GameMap map) {
         ActionList list = super.allowableActions(other, dir, map);
        
@@ -60,12 +83,15 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
 
     @Override
     public Egg layEgg() {
+
         // Egg laying logic
-        eggLayingCounter--;
-        if (eggLayingCounter <= 0) {
-            eggLayingCounter = initialEggLayingCounter;  // Reset counter
-            // Create and place an egg
-            return(new Egg("Omen Sheep Egg", new OmenSheep(), 3, 10));
+        if (gameTurn == 7){
+            this.gameTurn = 0; // Reset counter
+            return(new Egg("Omen Sheep Egg", this ,10)); // Create and place an egg
+        }
+        else if (gameTurn < 7)
+        {
+            gameTurn += 1; // increase counter
         }
         return null;
     }
