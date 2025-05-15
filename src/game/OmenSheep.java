@@ -14,7 +14,7 @@ public class OmenSheep extends Actor implements Curable {
     public OmenSheep() {
         super("Omen Sheep", 'm', 75);
         WanderBehaviour wb = new WanderBehaviour();
-        controller.addController(wb.order(), wb);
+        controller.addController(0, wb);
         addCapability(Status.CURABLE_SHEEP);
     }
 

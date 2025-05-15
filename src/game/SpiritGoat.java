@@ -17,7 +17,7 @@ public class SpiritGoat extends Actor implements Curable {
         super("Spirit Goat", 'y', 50);
         addCapability(Status.CURABLE_SPIRIT);
         WanderBehaviour wb = new WanderBehaviour();
-        controller.addController(wb.order(), wb);
+        controller.addController(0, wb);
     }
 
     @Override
