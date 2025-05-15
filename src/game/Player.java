@@ -18,6 +18,8 @@ public class Player extends Actor {
         addAttribute(BaseActorAttributes.STAMINA, new BaseActorAttribute(200));
         // Mark the player as hostile so NPCs know they can be attacked:
         addCapability(Status.HOSTILE_TO_ENEMY);
+
+        addCapability(Ability.LISTENER);
     }
 
     @Override
