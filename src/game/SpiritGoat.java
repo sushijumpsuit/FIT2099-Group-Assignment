@@ -8,8 +8,6 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.*;
 import edu.monash.fit2099.engine.displays.Display;
 
-import java.util.List;
-
 
 /** y : wanders, rot‐dies after 10 turns, can be cured. */
 public class SpiritGoat extends Actor implements Curable, EnvironmentCheckingCapable, Reproduce {
@@ -29,6 +27,7 @@ public class SpiritGoat extends Actor implements Curable, EnvironmentCheckingCap
         Location currentLocation = map.locationOf(this);
 
         Actor offspring = reproduce(map);
+        Location placeToAdd = null;
 
         if (offspring != null) {
             // Find an empty adjacent location for the new goat
@@ -36,11 +35,14 @@ public class SpiritGoat extends Actor implements Curable, EnvironmentCheckingCap
                 Location destination = exit.getDestination();
                 if (destination.canActorEnter(this) && !destination.containsAnActor()) {
                     display.println("A new spirit goat is born!");
-                    destination.addActor(offspring);
+                    placeToAdd = destination;
                     break;
                 }
             }
-            display.println("no place to give birth to a new spirit goat");
+            if (placeToAdd != null) { placeToAdd.addActor(offspring);}
+            else {
+                display.println("no place to give birth to a new spirit goat");
+            }
         }
 
         if (--rotTimer <= 0) {
