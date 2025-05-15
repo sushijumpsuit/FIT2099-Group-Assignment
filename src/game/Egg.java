@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
@@ -27,6 +28,7 @@ public class Egg extends Item implements Edible {
     }
 
     public void hatch(Location currentLocation) {
+        Display display = new Display();
         if (hatchCounter > 0) {
             hatchCounter--;
             if (hatchCounter == 0 && hatchResult != null) {
@@ -44,7 +46,7 @@ public class Egg extends Item implements Edible {
                 }
                 currentLocation.removeItem(this);
                 hatchCounter = initialHatchCounter;
-                System.out.println("egg is hatched");
+                display.println("egg is hatched");
             }
         }
     }
