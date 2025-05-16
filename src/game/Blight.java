@@ -14,12 +14,12 @@ import java.util.List;
 public class Blight extends Ground implements Curable {
     public Blight() {
         super('x', "Blight");
-        addCapability(Status.CURABLE_BLIGHT);
+        addCapability(Status.CURABLE);
     }
 
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
-        direction = (direction == "") ? "center" : direction;
+        direction = (direction.equals("")) ? "center" : direction;
         ActionList actions =  super.allowableActions(actor, location, direction);
         if (actor.hasCapability(Status.TALISMAN)) {
             actions.add(new CureAction(this, direction));
@@ -32,7 +32,7 @@ public class Blight extends Ground implements Curable {
         List<Exit> exits = map.locationOf(farmer).getExits();
 
         for (Exit e: exits) {
-            if (e.getName() == direction) {
+            if (e.getName().equals(direction)) {
                 e.getDestination().setGround(new Soil());
             }
         }
