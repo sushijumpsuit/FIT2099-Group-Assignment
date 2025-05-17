@@ -1,4 +1,3 @@
-// file: game/npc/MerchantKale.java
 package game;
 
 import edu.monash.fit2099.engine.actors.Actor;
@@ -16,7 +15,7 @@ public class MerchantKale extends Actor  {
     public MerchantKale() {
         super("Merchant Kale", 'k', 200);
 
-        monologueController.addMonologueBranch(new BalanceBelowCondition(500),
+        monologueController.addMonologueBranch( new BalanceCondition(Comparison.LESS_THAN, 500),
                 "Ah, hard times, I see. Keep your head low and your blade sharp.");
 
         monologueController.addMonologueBranch(new InventoryEmptyCondition(),
@@ -34,6 +33,10 @@ public class MerchantKale extends Actor  {
                 "A merchant’s life is a lonely one. But the roads… they whisper secrets to those who listen.");
 
         controller.addController(0,new WanderBehaviour());
+
+        addCapability(Ability.TALKABLE);
+
+
     }
 
 
@@ -52,6 +55,8 @@ public class MerchantKale extends Actor  {
         if (adjacent
                 && other.hasCapability(Ability.LISTENER)
                 && this.hasCapability(Ability.TALKABLE)) {
+
+
             list.add(new ListenAction(this,monologueController));
         }
         return list;
