@@ -14,7 +14,7 @@ import java.util.List;
 public class Blight extends Ground implements Curable {
     public Blight() {
         super('x', "Blight");
-        addCapability(Status.CURABLE_BLIGHT);
+        addCapability(Status.CURABLE);
     }
 
     @Override
