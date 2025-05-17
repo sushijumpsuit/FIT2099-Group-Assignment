@@ -8,7 +8,9 @@ package game;
 public enum Status {
     HOSTILE_TO_ENEMY,
     TALISMAN,            // you carry the talisman
-    CURABLE,      // a Blight tile can be cured
+    CURABLE,
     SEED,
-    PLANTABLE_SOIL
+    PLANTABLE_SOIL,
+
+    BLESSED_BY_GRACE,
 }

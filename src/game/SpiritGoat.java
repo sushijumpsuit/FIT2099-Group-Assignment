@@ -1,7 +1,5 @@
 package game;
 
-
-
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actions.*;
 import edu.monash.fit2099.engine.positions.*;
@@ -9,20 +7,23 @@ import edu.monash.fit2099.engine.displays.Display;
 
 
 /** y : wanders, rot‐dies after 10 turns, can be cured. */
-public class SpiritGoat extends Actor implements Curable {
-    private final StandardNPCController controller = new StandardNPCController();
+public class SpiritGoat extends Actor implements Curable, Reproduce {
+    private final NPCController controller = new StandardNPCController();
     private int rotTimer = 10;
+    private static int goatCounter = 0;
 
     public SpiritGoat() {
-        super("Spirit Goat", 'y', 50);
+        super(("Spirit Goat " + ++goatCounter) , 'y', 50);
         addCapability(Status.CURABLE);
         WanderBehaviour wb = new WanderBehaviour();
-        controller.addController(0, wb);
+        controller.addController(999, wb);
+        controller.addController(500, new ReproduceBehaviour(
+                this,
+                new AdjacentCapabilityCondition<>(Status.BLESSED_BY_GRACE)));
     }
 
     @Override
     public Action playTurn(ActionList actions, Action last, GameMap map, Display display) {
-
         if (--rotTimer <= 0) {
             map.removeActor(this);
             return new DoNothingAction();
@@ -52,5 +53,15 @@ public class SpiritGoat extends Actor implements Curable {
         }
 
         return list;
+    }
+
+    @Override
+    public Actor reproduce() {
+        return new SpiritGoat();
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " with " + rotTimer + " lives left ";
     }
 }

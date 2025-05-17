@@ -15,6 +15,7 @@ public class Inheritree extends Ground implements Plantable {
     public Inheritree() {
         super('t', "Inheritree");
         addCapability(getSeedType());
+        addCapability(Status.BLESSED_BY_GRACE);
     }
 
     @Override

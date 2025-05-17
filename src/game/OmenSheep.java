@@ -1,20 +1,22 @@
 package game;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actions.*;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.*;
 import edu.monash.fit2099.engine.displays.Display;
 
-import java.util.Map;
 
-
-public class OmenSheep extends Actor implements Curable {
+public class OmenSheep extends Actor implements Curable, LayEgg {
     private final NPCController controller = new StandardNPCController();
     private int rotTimer = 15;
+    private static int sheepCounter = 0;
 
     public OmenSheep() {
-        super("Omen Sheep", 'm', 75);
+        super(("Omen Sheep " + ++sheepCounter), 'm', 75);
         WanderBehaviour wb = new WanderBehaviour();
-        controller.addController(0, wb);
+        controller.addController(999, wb);
+        controller.addController(500, new LayEggBehaviour(this, new TurnBasedCondition<>(7, true)));
         addCapability(Status.CURABLE);
     }
 
@@ -40,7 +42,7 @@ public class OmenSheep extends Actor implements Curable {
     @Override
     public ActionList allowableActions(Actor other, String dir, GameMap map) {
         ActionList list = super.allowableActions(other, dir, map);
-       
+
         if (other.hasCapability(Status.TALISMAN)) {
             list.add(new CureAction(this, dir));
         }
@@ -50,5 +52,45 @@ public class OmenSheep extends Actor implements Curable {
             list.add(new AttackAction(this, dir));
         }
         return list;
+    }
+
+    @Override
+    public Egg layEgg() {
+
+        Egg egg = new Egg("Omen Sheep Egg");
+        int healthBoost = 10;
+
+        // 1) hatch after 3 turns on the ground
+        egg.addHatchRule(new ConditionEffectTrigger<>(
+                new TurnBasedCondition<>(3, false),
+                new Effect<>() {
+                    @Override
+                    public void apply(Location loc) {
+                        egg.spawnBaby(loc, new OmenSheep());
+                    }
+                }
+        ));
+
+        // 2) eaten from inventory: +10 max HP
+        egg.addEatRule(new ConditionEffectTrigger<>(
+                new AlwaysCondition(),
+                new Effect<>() {
+                    @Override
+                    public void apply(Actor eater) {
+                        eater.modifyAttributeMaximum(
+                                BaseActorAttributes.HEALTH,
+                                ActorAttributeOperations.INCREASE,
+                                healthBoost
+                        );
+                    }
+                }
+        ));
+
+        return egg;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " with " + rotTimer + " lives left ";
     }
 }
