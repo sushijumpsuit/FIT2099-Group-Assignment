@@ -1,24 +1,22 @@
 package game;
 
-
-
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actions.*;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.*;
 import edu.monash.fit2099.engine.displays.Display;
 
 
 /** y : wanders, rot‐dies after 10 turns, can be cured. */
-public class SpiritGoat extends Actor implements Curable, EnvironmentCheckingCapable, Reproduce {
+public class SpiritGoat extends Actor implements Curable, Reproduce {
     private final StandardNPCController controller = new StandardNPCController();
     private int rotTimer = 10;
+    private static int goatCounter = 0;
 
     public SpiritGoat() {
-        super("Spirit Goat", 'y', 50);
-        addCapability(Status.CURABLE_SPIRIT);
+        super(("Spirit Goat " + ++goatCounter) , 'y', 50);
+        addCapability(Status.CURABLE);
         WanderBehaviour wb = new WanderBehaviour();
-        controller.addController(wb.order(), wb);
+        controller.addController(999, wb);
     }
 
     @Override
@@ -34,7 +32,7 @@ public class SpiritGoat extends Actor implements Curable, EnvironmentCheckingCap
             for (Exit exit : currentLocation.getExits()) {
                 Location destination = exit.getDestination();
                 if (destination.canActorEnter(this) && !destination.containsAnActor()) {
-                    display.println("A new spirit goat is born!");
+                    display.println(offspring + " is born!");
                     placeToAdd = destination;
                     break;
                 }
@@ -78,39 +76,14 @@ public class SpiritGoat extends Actor implements Curable, EnvironmentCheckingCap
 
     @Override
     public Actor reproduce(GameMap map) {
-        Location currentLocation = map.locationOf(this);
+        Condition<Location> cond =
+                new AdjacentCapabilityCondition<>(Status.BLESSED_BY_GRACE);
 
-        if (surroundingsHasCapability(
-                currentLocation, Status.BLESSED_BY_GRACE
-        )) {
+        Location location = map.locationOf(this);
+
+        if (cond.test(location, map)) {
             return new SpiritGoat();
         }
         return null;
-    }
-
-    @Override
-    public boolean surroundingsHasCapability(Location location, Enum<?> capability) {
-        for (Exit exit : location.getExits()) {
-            Location destination = exit.getDestination();
-
-            // Check if ground has capability
-            if (destination.getGround().hasCapability(capability)) {
-                return true;
-            }
-
-            // Check if actor has capability
-            Actor actor = destination.getActor();
-            if (actor != null && actor.hasCapability(capability)) {
-                return true;
-            }
-
-            // Check if any items have capability
-            for (Item item : destination.getItems()) {
-                if (item.hasCapability(capability)) {
-                    return true;
-                }
-            }
-        }
-        return false;
     }
 }
