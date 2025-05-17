@@ -8,8 +8,8 @@ import edu.monash.fit2099.engine.positions.GameMap;
 
 /** Let the Farmer listen to a nearby NPC. */
 public class ListenAction extends Action {
-    private final AbstractListenerNPC npc;
-    public ListenAction(AbstractListenerNPC npc) {
+    private final MonologueProvider npc;
+    public ListenAction(MonologueProvider npc) {
         this.npc = npc;
     }
 
