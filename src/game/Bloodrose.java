@@ -10,7 +10,7 @@ import game.Plantable;
  * and also acts as its own Plantable behavior.
  */
 public class Bloodrose extends Ground implements Plantable {
-    private boolean sapDone = true;
+    private boolean sapDone = false;
 
 
     public Bloodrose() {

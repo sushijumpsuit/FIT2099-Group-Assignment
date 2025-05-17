@@ -6,4 +6,6 @@ package game;
  */
 public enum Ability {
     CAN_EAT,
+    LISTENER,
+    TALKABLE
 }

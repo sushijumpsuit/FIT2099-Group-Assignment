@@ -1,3 +1,4 @@
+// file: game/condition/AdjacentCapabilityCondition.java
 package game;
 
 import edu.monash.fit2099.engine.actors.Actor;
@@ -5,8 +6,13 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.*;
 
 
-public class AdjacentCapabilityCondition<C extends Enum<C>> implements Condition<Location>
-{
+/**
+ * Checks whether *any* adjacent ground, actor or item
+ * around the given Location has the given capability.
+ *
+ * @param <C> the enum type for capabilities (e.g. Status)
+ */
+public class AdjacentCapabilityCondition<C extends Enum<C>> implements Condition<Location> {
     private final C capability;
 
     public AdjacentCapabilityCondition(C capability) {
@@ -17,7 +23,6 @@ public class AdjacentCapabilityCondition<C extends Enum<C>> implements Condition
     public boolean test(Location here, GameMap map) {
         for (Exit exit : here.getExits()) {
             Location dest = exit.getDestination();
-
             // 1) ground
             if (dest.getGround().hasCapability(capability)) {
                 return true;
@@ -36,4 +41,12 @@ public class AdjacentCapabilityCondition<C extends Enum<C>> implements Condition
         }
         return false;
     }
+
+
+    public static <C extends Enum<C>> Condition<Actor> forActor(C capability) {
+        return (actor, map) ->
+                new AdjacentCapabilityCondition<>(capability)
+                        .test(map.locationOf(actor), map);
+    }
+
 }
