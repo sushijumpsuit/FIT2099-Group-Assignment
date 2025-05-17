@@ -1,9 +1,10 @@
-// file: game/npc/Sellen.java
 package game;
 
+import edu.monash.fit2099.engine.actions.Action;
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
-import game.*;
-import edu.monash.fit2099.engine.actions.*;
+
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Display;
 
@@ -21,6 +22,8 @@ public class Sellen extends Actor {
                 "You sense it too, don’t you? The Glintstone hums, even now."
         );
         controller.addController(0,new WanderBehaviour());
+
+        addCapability(Ability.TALKABLE);
     }
 
     @Override
@@ -41,4 +44,6 @@ public class Sellen extends Actor {
         }
         return list;
     }
+
+
 }
