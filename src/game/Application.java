@@ -71,6 +71,8 @@ public class Application {
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());
 
+        gameMap.at(25,13).addActor(new GoldenBeetle());
+
         world.run();
     }
 }
