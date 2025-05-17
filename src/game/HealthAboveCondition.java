@@ -1,4 +1,3 @@
-// file: game/condition/HealthAboveCondition.java
 package game;
 
 import edu.monash.fit2099.engine.actors.Actor;
@@ -8,7 +7,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 /**
  * True when the given Actor’s HEALTH > threshold.
  */
-public class HealthAboveCondition implements Condition {
+public class HealthAboveCondition implements Condition<Actor> {
     private final int threshold;
     public HealthAboveCondition(int threshold) {
         this.threshold = threshold;

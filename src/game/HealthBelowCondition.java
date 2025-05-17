@@ -6,7 +6,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 
 /** True when actor’s HEALTH < threshold. */
-public class HealthBelowCondition implements Condition{
+public class HealthBelowCondition implements Condition<Actor> {
     private final int threshold;
     public HealthBelowCondition(int threshold) { this.threshold = threshold; }
     @Override public boolean test(Actor actor, GameMap map) {
