@@ -7,10 +7,10 @@ import edu.monash.fit2099.engine.positions.GameMap;
 public class BuyAction extends Action {
 
     private Actor seller;
-    private TradableWeapon item;
+    private Tradable weapon;
 
-    public BuyAction(Actor seller, TradableWeapon item){
-        this.item = item;
+    public BuyAction(Actor seller, Tradable item){
+        this.weapon = item;
         this.seller = seller;
     }
     /**
@@ -22,18 +22,18 @@ public class BuyAction extends Action {
      */
     @Override
     public String execute(Actor buyer, GameMap map) {
-        int price = item.getPrice(seller);
+        int price = weapon.getPrice(seller);
 
         if(new BalanceBelowCondition(price).test(buyer,map)){
-            return buyer + " doesn't have enough runes to buy" + item;
+            return buyer + " doesn't have enough runes to buy" + weapon;
         }
 
         buyer.deductBalance(price);
+        Tradable newWeapon = weapon.createCopy();
+        newWeapon.addToInventory(buyer);
+        newWeapon.applyingPurchaseEffect(buyer, seller, map);
 
-        buyer.addItemToInventory(item);
-        item.applyingPurchaseEffect(buyer, seller, map);
-
-        return buyer + " buys " + item + " from "+ seller + " for " + price + " runes ";
+        return buyer + " buys " + weapon + " from "+ seller + " for " + price + " runes ";
 
     }
 
@@ -45,7 +45,7 @@ public class BuyAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " buys " + item + " from "+ seller + " for " + item.getPrice(seller )+ " runes ";
+        return actor + " buys " + weapon + " from "+ seller + " for " + weapon.getPrice(seller )+ " runes ";
 
     }
 }

@@ -99,4 +99,13 @@ public abstract class TradableWeapon extends WeaponItem implements Tradable {
         }
         return false;
     }
+
+    @Override
+    public abstract Tradable createCopy();
+
+    @Override
+    public void addToInventory(Actor buyer) {
+        buyer.addItemToInventory(this);
+
+    }
 }

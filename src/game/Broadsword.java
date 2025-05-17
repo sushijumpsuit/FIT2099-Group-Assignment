@@ -14,4 +14,8 @@ public class Broadsword extends TradableWeapon {
     }
 
 
+    @Override
+    public Tradable createCopy() {
+        return new Broadsword();
+    }
 }

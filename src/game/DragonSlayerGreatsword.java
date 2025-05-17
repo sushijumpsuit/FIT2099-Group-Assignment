@@ -17,4 +17,8 @@ public class DragonSlayerGreatsword extends TradableWeapon {
     }
 
 
+    @Override
+    public Tradable createCopy() {
+        return new DragonSlayerGreatsword();
+    }
 }
