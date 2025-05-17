@@ -43,7 +43,7 @@ public class Egg extends Item implements Edible {
     }
 
     @Override
-    public String eaten(Actor eater) {
+    public String eaten(Actor eater, GameMap map) {
         // Increase max health
         eater.modifyAttributeMaximum(BaseActorAttributes.HEALTH,
                 ActorAttributeOperations.INCREASE, healthBoost);
