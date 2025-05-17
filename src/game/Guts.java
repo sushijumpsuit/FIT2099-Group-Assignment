@@ -1,7 +1,7 @@
-// file: game/npc/Guts.java
 package game;
 import edu.monash.fit2099.engine.actions.*;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Display;
 
@@ -17,14 +17,24 @@ public class Guts extends Actor {
         super("Guts", 'g', 500);
         addCapability(Status.HOSTILE_TO_ENEMY);
 
-        monologueController.addMonologueBranch(new HealthBelowCondition(50),
+        Condition<Actor> hpBelow50 = new AttributeCondition<>(
+                BaseActorAttributes.HEALTH, Comparison.LESS_THAN, 50
+        );
+
+        monologueController.addMonologueBranch(hpBelow50,
                 "WEAK! TOO WEAK TO FIGHT ME!");
 
         monologueController.addMonologueBranch(new AlwaysCondition(),
                 "RAAAAGH!", "I’LL CRUSH YOU ALL!");
 
-        controller.addController( 0, new AttackBehaviour(new HealthAboveCondition(50)));
+        Condition<Actor> hpAbove50 = new AttributeCondition<>(
+                BaseActorAttributes.HEALTH, Comparison.GREATER_THAN, 50
+        );
+
+        controller.addController( 0, new AttackBehaviour(hpAbove50));
         controller.addController(1, new WanderBehaviour());
+
+        addCapability(Ability.TALKABLE);
     }
 
     @Override
