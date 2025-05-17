@@ -1,4 +1,4 @@
-// file: game/gameactions/ListenAction.java
+
 package game;
 
 import edu.monash.fit2099.engine.actions.Action;
@@ -6,22 +6,23 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 
 
-/** Let the Farmer listen to a nearby NPC. */
 public class ListenAction extends Action {
-    private final MonologueProvider npc;
-    public ListenAction(MonologueProvider npc) {
-        this.npc = npc;
+    private final Actor speaker;
+    private final MonologueProvider monologue;
+
+    public ListenAction(Actor speaker, MonologueProvider monologue) {
+        this.speaker   = speaker;
+        this.monologue = monologue;
     }
 
     @Override
-    public String execute(Actor actor, GameMap map) {
-        String line = npc.getMonologue(actor, map);
-        // We know npc is also an Actor, so we can cast:
-        return actor + " listens to " + (npc) + " says: \"" + line + "\"";
+    public String execute(Actor listener, GameMap map) {
+        String line = monologue.getMonologue(listener, map);
+        return listener + " listens to " + speaker + " saying: \"" + line + "\"";
     }
 
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " listens to " + (npc);
+        return actor + " listens to " + speaker;
     }
 }
