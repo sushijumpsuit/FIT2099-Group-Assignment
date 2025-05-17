@@ -24,9 +24,10 @@ public class BuyAction extends Action {
     public String execute(Actor buyer, GameMap map) {
         int price = item.getPrice(seller);
 
-        if(buyer.getBalance() < price){
+        if(new BalanceBelowCondition(price).test(buyer,map)){
             return buyer + " doesn't have enough runes to buy" + item;
         }
+
         buyer.deductBalance(price);
 
         buyer.addItemToInventory(item);
