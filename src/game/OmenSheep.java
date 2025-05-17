@@ -11,10 +11,12 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
     private final int initialEggLayingCounter = 7;  // Lay an egg every 7 turns
     private int eggLayingCounter = initialEggLayingCounter;
 
+    private static int sheepCounter = 0;
+
     public OmenSheep() {
-        super("Omen Sheep", 'm', 75);
+        super(("Omen Sheep " + ++sheepCounter), 'm', 75);
         WanderBehaviour wb = new WanderBehaviour();
-        controller.addController(wb.order(), wb);
+        controller.addController(999, wb);
         addCapability(Status.CURABLE);
     }
 
@@ -46,7 +48,7 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
     @Override
     public ActionList allowableActions(Actor other, String dir, GameMap map) {
         ActionList list = super.allowableActions(other, dir, map);
-       
+
         if (other.hasCapability(Status.TALISMAN)) {
             list.add(new CureAction(this, dir));
         }
@@ -65,7 +67,14 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
         if (eggLayingCounter <= 0) {
             eggLayingCounter = initialEggLayingCounter;  // Reset counter
             // Create and place an egg
-            return(new Egg("Omen Sheep Egg", new OmenSheep(), 3, 10));
+            Egg egg = new Egg("Omen Sheep Egg", 10, 0);
+
+            egg.addHatchBranch(
+                    new TurnBasedCondition(3),
+                    OmenSheep::new
+            );
+
+            return egg;
         }
         return null;
     }
