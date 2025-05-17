@@ -56,7 +56,7 @@ public class Inheritree extends Ground implements Plantable {
             Location here = map.locationOf(actor);
             here.getExits().stream()
                     .map(Exit::getDestination)
-                    .filter(loc2 -> loc2.getGround().hasCapability(Status.CURABLE_BLIGHT))
+                    .filter(loc2 -> loc2.getGround().hasCapability(Status.CURABLE))
                     .forEach(loc2 -> loc2.setGround(new Soil()));
             convertedBlight = true;
         }
