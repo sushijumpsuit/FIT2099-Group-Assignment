@@ -10,7 +10,9 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 
 
-public class Player extends Actor {
+public class Player extends Actor implements Followable{
+
+    boolean spaceToFollow = false;
 
     public Player(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
@@ -42,6 +44,11 @@ public class Player extends Actor {
     @Override
     public IntrinsicWeapon getIntrinsicWeapon() {
         return new BareFist();
+    }
+
+    @Override
+    public boolean canFollow() {
+        return spaceToFollow;
     }
 
     @Override
