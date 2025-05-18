@@ -42,7 +42,6 @@ public class Egg extends Item implements Edible {
     public void tick(Location loc) {
         for (Trigger<Location> t : hatchTriggers) {
             if (t.test(loc, loc.map())) {
-                System.out.println("im at egg hatching condition checking.");
                 t.fire(loc);
                 loc.removeItem(this);
                 return;
