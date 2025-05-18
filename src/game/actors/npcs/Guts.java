@@ -5,8 +5,8 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
-import game.Ability;
-import game.Comparison;
+import game.enums.Ability;
+import game.enums.Comparison;
 import game.actions.ListenAction;
 import game.behaviours.AttackBehaviour;
 import game.behaviours.WanderBehaviour;
@@ -42,8 +42,8 @@ public class Guts extends Actor {
                 BaseActorAttributes.HEALTH, Comparison.GREATER_THAN, 50
         );
 
-        controller.addController( 0, new AttackBehaviour(hpAbove50));
-        controller.addController(1, new WanderBehaviour());
+        controller.addController( 555, new AttackBehaviour(hpAbove50));
+        controller.addController(999, new WanderBehaviour());
 
         addCapability(Ability.TALKABLE);
     }

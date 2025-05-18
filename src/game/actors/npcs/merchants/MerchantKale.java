@@ -5,7 +5,6 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actions.*;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Display;
-import game.*;
 import game.actions.BuyAction;
 import game.actions.ListenAction;
 import game.behaviours.WanderBehaviour;
@@ -17,6 +16,10 @@ import game.actors.npcs.NPCController;
 import game.actors.npcs.StandardNPCController;
 import game.actors.npcs.monologues.MonologueHandler;
 import game.actors.npcs.monologues.MonologueProvider;
+import game.enums.Ability;
+import game.enums.Comparison;
+import game.enums.Status;
+import game.interfaces.Tradable;
 import game.weapons.Broadsword;
 import game.weapons.DragonSlayerGreatsword;
 
@@ -50,7 +53,7 @@ public class MerchantKale extends Actor implements Merchant {
         monologueController.addMonologueBranch(new AlwaysCondition(),
                 "A merchant’s life is a lonely one. But the roads… they whisper secrets to those who listen.");
 
-        controller.addController(0,new WanderBehaviour());
+        controller.addController(999,new WanderBehaviour());
 
         addCapability(Ability.TALKABLE);
         addCapability(MerchantType.KALE);

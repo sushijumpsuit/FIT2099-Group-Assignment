@@ -7,8 +7,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Display;
-import game.Ability;
-import game.Tradable;
+import game.enums.Ability;
+import game.interfaces.Tradable;
 import game.actions.BuyAction;
 import game.actions.ListenAction;
 import game.behaviours.WanderBehaviour;
@@ -39,7 +39,7 @@ public class Sellen extends Actor implements Merchant {
                 "The academy casts out those it fears. Yet knowledge, like the stars, cannot be bound forever.",
                 "You sense it too, don’t you? The Glintstone hums, even now."
         );
-        controller.addController(0,new WanderBehaviour());
+        controller.addController(999,new WanderBehaviour());
 
         addCapability(Ability.TALKABLE);
         addCapability(MerchantType.SELLEN);
