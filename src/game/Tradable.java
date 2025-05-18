@@ -27,4 +27,10 @@ public interface Tradable {
      * @return true if the merchant can sell this item, fals otherwise
      * */
     boolean canBeSoldBy(Actor merchant);
+
+    Tradable createCopy();
+
+    void addToInventory(Actor buyer);
+
+
 }

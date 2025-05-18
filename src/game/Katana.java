@@ -24,4 +24,9 @@ public class Katana extends TradableWeapon {
     public boolean canBeSoldBy(Actor merchant) {
         return merchant.hasCapability(MerchantType.SELLEN);
     }
+
+    @Override
+    public Tradable createCopy() {
+        return new Katana();
+    }
 }
