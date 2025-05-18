@@ -11,18 +11,28 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * Abstract base class for weapons that can be traded with merchants.
+ * Extends WeaponItem and implements the Tradable interface.
+ * Provides a framework for weapons with merchant-specific prices and effects.
+ *
+ * @author Shanwu Zhang
+ */
 public abstract class TradableWeapon extends WeaponItem implements Tradable {
     private  Map<MerchantType, MerchantEffect> merchantEffects = new HashMap<>();
     private PurchaseEffect baseEffect;
     private int defaultPrice;
+
     /**
-     * Constructor.
+     * Constructor for a tradable weapon.
      *
-     * @param name        name of the item
-     * @param displayChar character to use for display when item is on the ground
-     * @param damage      amount of damage this weapon does
-     * @param verb        verb to use for this weapon, e.g. "hits", "zaps"
-     * @param hitRate     the probability/chance to hit the target.
+     * @param name Name of the weapon
+     * @param displayChar Character to display for this weapon
+     * @param damage Amount of damage this weapon deals
+     * @param verb Verb used when attacking with this weapon
+     * @param hitRate Probability to hit the target (0-100)
+     * @param defaultPrice Default price if no merchant-specific price is set
+     * @param baseEffect Effect that always occurs when this weapon is purchased
      */
     public TradableWeapon(String name, char displayChar, int damage, String verb, int hitRate,
                           int defaultPrice, PurchaseEffect baseEffect) {
@@ -31,6 +41,13 @@ public abstract class TradableWeapon extends WeaponItem implements Tradable {
         this.baseEffect = baseEffect;
     }
 
+    /**
+     * Adds a merchant-specific effect for this weapon.
+     *
+     * @param type Type of merchant
+     * @param price Price when sold by this merchant
+     * @param effect Effect to apply when purchased from this merchant
+     */
     protected void addMerchantEffect(MerchantType type, int price, PurchaseEffect effect){
         merchantEffects.put(type, new MerchantEffect(price, effect));
     }
