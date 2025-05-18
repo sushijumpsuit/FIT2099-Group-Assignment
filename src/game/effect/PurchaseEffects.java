@@ -9,8 +9,20 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.actors.npcs.OmenSheep;
 import game.actors.npcs.merchants.MerchantType;
 
+/**
+ * Utility class providing common purchase effects.
+ * Contains factory methods for creating various purchase effects and combining them.
+ *
+ * @author Shanwu Zhang
+ */
 public class PurchaseEffects {
 
+    /**
+     * Creates a purchase effect that heals the buyer.
+     *
+     * @param amount The amount to heal
+     * @return A purchase effect that heals the buyer
+     */
     public static PurchaseEffect healBuyer(int amount){
         return new PurchaseEffect() {
             @Override
@@ -20,6 +32,12 @@ public class PurchaseEffects {
         };
     }
 
+    /**
+     * Creates a purchase effect that damages the buyer.
+     *
+     * @param amount The amount of damage to deal
+     * @return A purchase effect that damages the buyer
+     */
     public static PurchaseEffect damagerBuyer(int amount){
         return new PurchaseEffect() {
             @Override
@@ -29,6 +47,12 @@ public class PurchaseEffects {
         };
     }
 
+    /**
+     * Creates a purchase effect that increases the buyer's maximum health.
+     *
+     * @param amount The amount to increase maximum health by
+     * @return A purchase effect that increases maximum health
+     */
     public static PurchaseEffect increaseMaxHealth(int amount){
         return new PurchaseEffect() {
             @Override
@@ -41,7 +65,12 @@ public class PurchaseEffects {
         };
     }
 
-
+    /**
+     * Creates a purchase effect that increases the buyer's maximum stamina.
+     *
+     * @param amount The amount to increase maximum stamina by
+     * @return A purchase effect that increases maximum stamina
+     */
     public static PurchaseEffect increaseMaxStamina(int amount){
         return new PurchaseEffect() {
             @Override
@@ -54,6 +83,12 @@ public class PurchaseEffects {
         };
     }
 
+    /**
+     * Creates a purchase effect that restores the buyer's stamina.
+     *
+     * @param amount The amount of stamina to restore
+     * @return A purchase effect that restores stamina
+     */
     public static PurchaseEffect restoreStamina(int amount){
         return new PurchaseEffect() {
             @Override
@@ -66,10 +101,22 @@ public class PurchaseEffects {
         };
     }
 
-    //spawn a golden beetle
+    //spawn a golden beetle -- placeholder code only
+    public static PurchaseEffect spawnGoldenBeetle(){
+        return new PurchaseEffect() {
+            @Override
+            public void apply(Actor buyer, GameMap map) {
+                return;
+            }
+        };
+    }
 
 
-    //spawn an omen sheep near Sellen
+    /**
+     * Creates a purchase effect that spawns an Omen Sheep near Sellen.
+     *
+     * @return A purchase effect that spawns an Omen Sheep
+     */
     public static PurchaseEffect spawnSheepNearSellen(){
         return new PurchaseEffect() {
             @Override
@@ -108,7 +155,12 @@ public class PurchaseEffects {
         };
     }
 
-
+    /**
+     * Creates a purchase effect that combines multiple effects into one.
+     *
+     * @param effects The effects to combine
+     * @return A purchase effect that applies all provided effects
+     */
     public static PurchaseEffect combine(PurchaseEffect... effects){
         return new PurchaseEffect() {
             @Override

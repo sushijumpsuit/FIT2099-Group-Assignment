@@ -7,11 +7,24 @@ import game.conditions.BalanceCondition;
 import game.enums.Comparison;
 import game.interfaces.Tradable;
 
+/**
+ * An action for buying an item from a merchant.
+ * Handles the transaction process including balance checking,
+ * payment, inventory management, and purchase effects.
+ *
+ * @author Shanwu Zhang
+ */
 public class BuyAction extends Action {
 
     private Actor seller;
     private Tradable weapon;
 
+    /**
+     * Constructor for the BuyAction.
+     *
+     * @param seller The merchant selling the item
+     * @param item The tradable item being purchased
+     */
     public BuyAction(Actor seller, Tradable item){
         this.weapon = item;
         this.seller = seller;
