@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 
 public class Guts extends Actor {
     private final NPCController controller =
@@ -15,7 +16,6 @@ public class Guts extends Actor {
 
     public Guts() {
         super("Guts", 'g', 500);
-        addCapability(Status.HOSTILE_TO_ENEMY);
 
         Condition<Actor> hpBelow50 = new AttributeCondition<>(
                 BaseActorAttributes.HEALTH, Comparison.LESS_THAN, 50
@@ -54,5 +54,10 @@ public class Guts extends Actor {
             list.add(new ListenAction(this,monologueController));
         }
         return list;
+    }
+
+    @Override
+    public IntrinsicWeapon getIntrinsicWeapon() {
+        return new BareFist();
     }
 }
