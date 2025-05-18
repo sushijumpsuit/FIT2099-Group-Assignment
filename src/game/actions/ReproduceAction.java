@@ -29,10 +29,4 @@ public class ReproduceAction extends Action {
         }
         return("no place to give birth to a new spirit goat");
     }
-
-    //to be implemented in future
-    @Override
-    public String menuDescription(Actor actor) {
-        return null;
-    }
 }

@@ -24,8 +24,4 @@ public class LayEggAction extends Action {
         return (layEggCreature + "lays an " + egg);
     }
 
-    @Override
-    public String menuDescription(Actor actor) {
-        return null;
-    }
 }
