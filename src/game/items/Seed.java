@@ -8,7 +8,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.grounds.Plantable;
-import game.Status;
+import game.enums.Status;
 import game.actions.PlantAction;
 
 

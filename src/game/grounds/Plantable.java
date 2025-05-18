@@ -4,7 +4,7 @@ package game.grounds;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
-import game.SeedType;
+import game.enums.SeedType;
 
 /**
  * Marker interface: this Ground can be planted on.

@@ -5,7 +5,6 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.*;
 import edu.monash.fit2099.engine.displays.Display;
-import game.*;
 import game.actions.AttackAction;
 import game.actions.CureAction;
 import game.actors.LayEgg;
@@ -14,7 +13,10 @@ import game.behaviours.WanderBehaviour;
 import game.conditions.AlwaysCondition;
 import game.conditions.ConditionEffectTrigger;
 import game.conditions.TurnBasedCondition;
+import game.enums.Status;
 import game.grounds.Inheritree;
+import game.interfaces.Curable;
+import game.interfaces.Effect;
 import game.items.Egg;
 
 

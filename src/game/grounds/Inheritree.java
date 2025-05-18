@@ -4,8 +4,8 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.*;
 import edu.monash.fit2099.engine.actors.Actor;
-import game.SeedType;
-import game.Status;
+import game.enums.SeedType;
+import game.enums.Status;
 
 /**
  * `t` : Heals neighbours each turn, and also acts as the Plantable behavior

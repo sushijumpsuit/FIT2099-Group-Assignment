@@ -2,7 +2,7 @@ package game.weapons;
 
 import game.actors.npcs.merchants.MerchantType;
 import game.effect.PurchaseEffects;
-import game.Tradable;
+import game.interfaces.Tradable;
 
 public class Broadsword extends TradableWeapon {
     /**

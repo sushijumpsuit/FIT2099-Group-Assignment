@@ -3,7 +3,7 @@ package game.grounds;
 
 import edu.monash.fit2099.engine.positions.*;
 import edu.monash.fit2099.engine.actors.Actor;
-import game.SeedType;
+import game.enums.SeedType;
 
 /**
  * `w` : Saps planter on first plant, then hurts neighbours every tick,

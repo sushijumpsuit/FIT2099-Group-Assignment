@@ -5,8 +5,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.*;
 import edu.monash.fit2099.engine.actors.attributes.*;
-import game.Status;
-import game.SeedType;
+import game.enums.Status;
+import game.enums.SeedType;
 import game.grounds.Plantable;
 
 import java.util.List;

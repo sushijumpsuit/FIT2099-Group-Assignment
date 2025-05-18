@@ -2,8 +2,8 @@
 package game.conditions;
 
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.Effect;
-import game.Trigger;
+import game.interfaces.Effect;
+import game.interfaces.Trigger;
 
 /**
  * Wraps a Condition<T> and an Effect<T> into one interface.

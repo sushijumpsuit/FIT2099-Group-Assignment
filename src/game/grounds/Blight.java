@@ -7,9 +7,9 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.Curable;
+import game.interfaces.Curable;
 import game.actions.CureAction;
-import game.Status;
+import game.enums.Status;
 
 import java.util.List;
 

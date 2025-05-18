@@ -4,13 +4,14 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actions.*;
 import edu.monash.fit2099.engine.positions.*;
 import edu.monash.fit2099.engine.displays.Display;
-import game.*;
 import game.actions.AttackAction;
 import game.actions.CureAction;
 import game.actors.Reproduce;
 import game.behaviours.ReproduceBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.conditions.AdjacentCapabilityCondition;
+import game.enums.Status;
+import game.interfaces.Curable;
 
 
 /** y : wanders, rot‐dies after 10 turns, can be cured. */

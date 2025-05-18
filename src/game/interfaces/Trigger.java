@@ -1,5 +1,5 @@
 // file: game/condition/Trigger.java
-package game;
+package game.interfaces;
 
 import edu.monash.fit2099.engine.positions.GameMap;
 

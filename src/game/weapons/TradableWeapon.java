@@ -4,7 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actors.npcs.merchants.MerchantEffect;
 import game.actors.npcs.merchants.MerchantType;
-import game.Tradable;
+import game.interfaces.Tradable;
 import game.effect.PurchaseEffect;
 
 import java.util.HashMap;

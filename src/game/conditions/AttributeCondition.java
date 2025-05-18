@@ -2,7 +2,7 @@ package game.conditions;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.Comparison;
+import game.enums.Comparison;
 
 /**
  * A Condition that reads one of the actor's integer attributes

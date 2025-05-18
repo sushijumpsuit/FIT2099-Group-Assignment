@@ -5,7 +5,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.actors.attributes.*;
-import game.Curable;
+import game.interfaces.Curable;
 
 
 /** Generic 1→1 CureAction→Curable */
