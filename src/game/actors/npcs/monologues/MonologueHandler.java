@@ -20,16 +20,20 @@ public class MonologueHandler implements MonologueProvider {
         lines.add(List.of(ls));
     }
 
+
+
     public String getMonologue(Actor farmer, GameMap map) {
+        List<String> pool = new ArrayList<>();
         for (int i = 0; i < conds.size(); i++) {
             if (conds.get(i).test(farmer, map)) {
-                var opts = lines.get(i);
-                return opts.get(rng.nextInt(opts.size()));
+                pool.addAll(lines.get(i));
             }
         }
-        var last = lines.get(lines.size() - 1);
-        return last.get(rng.nextInt(last.size()));
+
+        // Choose one at random from the combined pool
+        return pool.get(rng.nextInt(pool.size()));
     }
+
 
 
 }
