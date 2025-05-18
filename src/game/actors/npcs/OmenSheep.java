@@ -19,12 +19,25 @@ import game.interfaces.Curable;
 import game.interfaces.Effect;
 import game.items.Egg;
 
-
+/**
+ * Represents an Omen Sheep, a creature that can lay eggs and be cured of rot.
+ * Omen Sheep have a limited lifetime (rot timer) and lay eggs every 7 turns.
+ * When cured, they create Inheritrees in surrounding locations.
+ */
 public class OmenSheep extends Actor implements Curable, LayEgg {
+    /** Controller that manages behaviors */
     private final NPCController controller = new StandardNPCController();
+
+    /** Timer counting down until the sheep disappears due to rot */
     private int rotTimer = 15;
+
+    /** Counter to track total sheep created for unique naming */
     private static int sheepCounter = 0;
 
+    /**
+     * Constructor for OmenSheep.
+     * Sets up wandering behavior and egg-laying behavior with 7-turn interval.
+     */
     public OmenSheep() {
         super(("Omen Sheep " + ++sheepCounter), 'm', 75);
         WanderBehaviour wb = new WanderBehaviour();
@@ -32,6 +45,7 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
         controller.addController(500, new LayEggBehaviour(this, new TurnBasedCondition<>(7, true)));
         addCapability(Status.CURABLE);
     }
+
 
     @Override
     public Action playTurn(ActionList actions, Action last, GameMap map, Display display) {
@@ -43,6 +57,14 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
         return (a != null) ? a : new DoNothingAction();
     }
 
+    /**
+     * Cures the sheep of rot by replacing surrounding locations with Inheritrees.
+     *
+     * @param farmer The actor performing the cure
+     * @param map The game map
+     * @param direction The direction of the cure action
+     * @return A message describing the cure effect
+     */
     @Override
     public String cure(Actor farmer, GameMap map, String direction) {
         Location here = map.locationOf(this);
@@ -67,6 +89,12 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
         return list;
     }
 
+    /**
+     * Creates a new egg that will hatch into an Omen Sheep after 3 turns.
+     * The egg provides +10 maximum health when eaten.
+     *
+     * @return A new Omen Sheep Egg
+     */
     @Override
     public Egg layEgg() {
 
@@ -102,6 +130,11 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
         return egg;
     }
 
+    /**
+     * Returns a string representation of the sheep including its remaining lifetime.
+     *
+     * @return A string describing the sheep
+     */
     @Override
     public String toString() {
         return super.toString() + " with " + rotTimer + " lives left ";
