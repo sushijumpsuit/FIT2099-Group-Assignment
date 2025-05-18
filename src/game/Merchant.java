@@ -1,6 +1,14 @@
 package game;
 
 
-//attribute for the NPC who can sell weapons for example
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actors.Actor;
+
 public interface Merchant {
+
+    ActionList getBuyAction(Actor buyer);
+
+    boolean canSell(Tradable item);
+
+
 }

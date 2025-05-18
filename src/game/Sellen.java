@@ -8,11 +8,16 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Display;
 
-public class Sellen extends Actor {
+import java.util.ArrayList;
+import java.util.List;
+
+public class Sellen extends Actor implements Merchant{
     private final NPCController controller =
             new StandardNPCController();
 
     private final MonologueProvider monologueController = new MonologueHandler();
+
+    private List<Tradable> inventory = new ArrayList<>();
 
     public Sellen() {
         super("Sellen", 's', 150);
@@ -24,6 +29,11 @@ public class Sellen extends Actor {
         controller.addController(0,new WanderBehaviour());
 
         addCapability(Ability.TALKABLE);
+        addCapability(MerchantType.SELLEN);
+
+        inventory.add(new Broadsword());
+        inventory.add(new DragonSlayerGreatsword());
+        inventory.add(new Katana());
     }
 
     @Override
@@ -37,13 +47,33 @@ public class Sellen extends Actor {
         ActionList list = super.allowableActions(other, dir, map);
         boolean adjacent = map.locationOf(other).getExits().stream()
                 .anyMatch(e -> e.getDestination().getActor() == this);
-        if (adjacent
-                && other.hasCapability(Ability.LISTENER)
-                && this.hasCapability(Ability.TALKABLE)) {
+        if (adjacent){
+           if( other.hasCapability(Ability.LISTENER) && this.hasCapability(Ability.TALKABLE)) {
             list.add(new ListenAction(this,monologueController));
         }
+           list.add(getBuyAction(other));
+        }
+
+
         return list;
     }
 
 
+    @Override
+    public ActionList getBuyAction(Actor buyer) {
+        ActionList buyActions = new ActionList();
+        for (Tradable item: inventory){
+            if (canSell(item)){
+                buyActions.add(new BuyAction(this,item));
+            }
+
+        }
+
+        return buyActions;
+    }
+
+    @Override
+    public boolean canSell(Tradable item) {
+        return item.canBeSoldBy(this);
+    }
 }
