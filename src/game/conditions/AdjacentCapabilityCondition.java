@@ -42,11 +42,4 @@ public class AdjacentCapabilityCondition<C extends Enum<C>> implements Condition
         return false;
     }
 
-
-    public static <C extends Enum<C>> Condition<Actor> forActor(C capability) {
-        return (actor, map) ->
-                new AdjacentCapabilityCondition<>(capability)
-                        .test(map.locationOf(actor), map);
-    }
-
 }
