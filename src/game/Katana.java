@@ -1,6 +1,7 @@
 package game;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import game.effect.PurchaseEffect;
 
 public class Katana extends TradableWeapon {
     /**
@@ -12,7 +13,8 @@ public class Katana extends TradableWeapon {
                 500, PurchaseEffects.damagerBuyer(25)); // damage per hit
         addMerchantEffect(MerchantType.SELLEN,500,
                 PurchaseEffects.combine(
-                        // add spawn omen sheep stuffs later
+
+                        PurchaseEffects.spawnSheepNearSellen(),
                         PurchaseEffects.healBuyer(10),
                         PurchaseEffects.increaseMaxStamina(20)
                 ));

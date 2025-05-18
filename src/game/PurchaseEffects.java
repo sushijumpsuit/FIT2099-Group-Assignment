@@ -3,7 +3,9 @@ package game;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.effect.PurchaseEffect;
 
 public class PurchaseEffects {
@@ -67,6 +69,43 @@ public class PurchaseEffects {
 
 
     //spawn an omen sheep near Sellen
+    public static PurchaseEffect spawnSheepNearSellen(){
+        return new PurchaseEffect() {
+            @Override
+            public void apply(Actor buyer, GameMap map) {
+
+                OmenSheep sheep = new OmenSheep();
+
+                Actor sellen = null;
+                Location sellenLocation = null;
+
+
+                for (int x : map.getXRange()){
+                    for (int y : map.getYRange()){
+                        Location location = map.at(x,y);
+                        Actor actor = location.getActor();
+                        if(actor != null && actor.hasCapability(MerchantType.SELLEN) ){
+                            sellen = actor;
+                            sellenLocation = location;
+                            break;
+                        }
+                    }
+                    if (sellen != null) break;
+                }
+
+                if(sellenLocation != null){
+                    for (Exit exit : sellenLocation.getExits()){
+                        Location destination = exit.getDestination();
+                        if(destination.canActorEnter(sheep)){
+                            destination.addActor(sheep);
+                             break;
+                        }
+
+                    }
+                }
+            }
+        };
+    }
 
 
     public static PurchaseEffect combine(PurchaseEffect... effects){
