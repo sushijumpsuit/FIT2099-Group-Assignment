@@ -7,6 +7,12 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.actors.npcs.OmenSheep;
+import game.actors.Player;
+import game.actors.npcs.SpiritGoat;
+import game.grounds.*;
+import game.items.Seed;
+import game.items.Talisman;
 
 /**
  * The main class to setup and run the game.

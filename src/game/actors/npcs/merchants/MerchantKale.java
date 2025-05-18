@@ -1,0 +1,105 @@
+package game.actors.npcs.merchants;
+
+import edu.monash.fit2099.engine.actors.Actor;
+
+import edu.monash.fit2099.engine.actions.*;
+import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.displays.Display;
+import game.*;
+import game.actions.BuyAction;
+import game.actions.ListenAction;
+import game.behaviours.WanderBehaviour;
+import game.conditions.AdjacentCapabilityCondition;
+import game.conditions.AlwaysCondition;
+import game.conditions.BalanceCondition;
+import game.conditions.InventoryEmptyCondition;
+import game.actors.npcs.NPCController;
+import game.actors.npcs.StandardNPCController;
+import game.actors.npcs.monologues.MonologueHandler;
+import game.actors.npcs.monologues.MonologueProvider;
+import game.weapons.Broadsword;
+import game.weapons.DragonSlayerGreatsword;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class MerchantKale extends Actor implements Merchant {
+    private final NPCController controller =
+            new StandardNPCController();
+    private List<Tradable> inventory = new ArrayList<>();
+
+    private final MonologueProvider monologueController = new MonologueHandler();
+
+    public MerchantKale() {
+        super("Merchant Kale", 'k', 200);
+
+        monologueController.addMonologueBranch( new BalanceCondition(Comparison.LESS_THAN, 500),
+                "Ah, hard times, I see. Keep your head low and your blade sharp.");
+
+        monologueController.addMonologueBranch(new InventoryEmptyCondition(),
+                "Not a scrap to your name? Even a farmer should carry a trinket or two.");
+
+        monologueController.addMonologueBranch(
+                (actor, map) ->
+                        new AdjacentCapabilityCondition<>(Status.CURABLE)
+                                .test(map.locationOf(actor), map),
+                "Rest by the flame when you can, friend. These lands will wear you thin."
+        );
+
+
+        monologueController.addMonologueBranch(new AlwaysCondition(),
+                "A merchant’s life is a lonely one. But the roads… they whisper secrets to those who listen.");
+
+        controller.addController(0,new WanderBehaviour());
+
+        addCapability(Ability.TALKABLE);
+        addCapability(MerchantType.KALE);
+        inventory.add(new Broadsword());
+        inventory.add(new DragonSlayerGreatsword());
+
+    }
+
+
+
+    @Override
+    public Action playTurn(ActionList actions, Action last, GameMap map, Display display) {
+        Action next = controller.getAction(this, map);
+        return next != null ? next : new DoNothingAction();
+    }
+
+    @Override
+    public ActionList allowableActions(Actor other, String dir, GameMap map) {
+        ActionList list = super.allowableActions(other, dir, map);
+        boolean adjacent = map.locationOf(other).getExits().stream()
+                .anyMatch(e -> e.getDestination().getActor() == this);
+        if (adjacent){
+               if( other.hasCapability(Ability.LISTENER)
+                     && this.hasCapability(Ability.TALKABLE)) {
+
+
+                    list.add(new ListenAction(this,monologueController));
+              }
+               list.add(getBuyAction(other));
+        }
+        return list;
+    }
+
+
+    @Override
+    public ActionList getBuyAction(Actor buyer) {
+        ActionList buyActions = new ActionList();
+        for (Tradable item: inventory){
+            if (canSell(item)){
+                buyActions.add(new BuyAction(this,item));
+            }
+
+        }
+
+        return buyActions;
+    }
+
+    @Override
+    public boolean canSell(Tradable item) {
+        return item.canBeSoldBy(this);
+    }
+}
