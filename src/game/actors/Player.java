@@ -9,7 +9,7 @@ import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import game.enums.Ability;
-import game.FancyMessage;
+import game.utility.FancyMessage;
 import game.enums.Status;
 import game.weapons.BareFist;
 
