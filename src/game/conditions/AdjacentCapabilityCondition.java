@@ -10,6 +10,9 @@ import edu.monash.fit2099.engine.positions.*;
  * Checks whether *any* adjacent ground, actor or item
  * around the given Location has the given capability.
  *
+ * @author Jia Qian Chow
+ *
+ *
  * @param <C> the enum type for capabilities (e.g. Status)
  */
 public class AdjacentCapabilityCondition<C extends Enum<C>> implements Condition<Location> {

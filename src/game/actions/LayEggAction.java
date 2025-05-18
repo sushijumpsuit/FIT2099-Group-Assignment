@@ -9,6 +9,7 @@ import game.actors.LayEgg;
 
 /**
  * Action for laying an egg on the current location.
+ * @author Jia Qian Chow
  */
 public class LayEggAction extends Action {
 

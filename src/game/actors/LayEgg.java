@@ -4,7 +4,9 @@ import game.items.Egg;
 
 /**
  * Interface for actors capable of laying eggs.
- * Implementing classes must provide logic for creating eggs with appropriate behaviors.
+ * Implementing classes must provide logic for creating eggs with appropriate behaviours.
+ *
+ * @author Jia Qian Chow
  */
 public interface LayEgg {
     /**

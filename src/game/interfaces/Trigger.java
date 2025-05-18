@@ -7,6 +7,9 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * Represents a trigger mechanism that combines condition testing and effect execution.
  * Triggers know both when to activate (test) and what to do when activated (fire).
  *
+ * @author Jia Qian Chow
+ *
+ *
  * @param <T> The type of subject this trigger operates on (e.g., Actor, Location)
  */
 public interface Trigger<T> {

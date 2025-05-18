@@ -10,6 +10,8 @@ import game.actors.Reproduce;
 /**
  * Action for creating a new offspring in a valid adjacent location.
  * Created by ReproduceBehaviour when conditions for reproduction are met.
+ *
+ * @author Jia Qian Chow
  */
 public class ReproduceAction extends Action {
     private final Reproduce creature;

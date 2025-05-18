@@ -18,6 +18,8 @@ import game.interfaces.Curable;
  * Represents a Spirit Goat which can reproduce and be cured of rot.
  * Spirit Goats have a limited lifetime (rot timer)
  * reproduce when near entities with BLESSED_BY_GRACE.
+ *
+ * modified_by:  Jia Qian Chow
  */
 public class SpiritGoat extends Actor implements Curable, Reproduce {
     /** Controller that manages behaviors */

@@ -9,6 +9,8 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * A condition implementation that always returns true.
  * Default condition or fallback in conditional chains.
  * It can be used when we want an effect to always trigger without any specific condition.
+ *
+ * @author Jia Qian Chow
  */
 public class AlwaysCondition implements Condition<Actor> {
     /**

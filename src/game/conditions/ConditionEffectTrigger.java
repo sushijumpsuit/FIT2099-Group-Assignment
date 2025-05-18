@@ -10,6 +10,9 @@ import game.interfaces.Trigger;
  * This class bridges the gap between when something should happen (condition)
  * and what should happen (effect).
  *
+ * @author Jia Qian Chow
+ *
+ *
  * @param <T> The type of subject this trigger operates on
  */
 public class ConditionEffectTrigger<T> implements Trigger<T> {

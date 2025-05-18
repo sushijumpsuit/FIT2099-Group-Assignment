@@ -18,6 +18,8 @@ import java.util.List;
  * Egg class represents an item that can be laid by LayEgg creatures and consumed by actors.
  * Implements the Edible interface to allow actors to eat it for various effects.
  * Uses a trigger-based system to determine hatching conditions and consumption effects.
+ *
+ * @author Jia Qian Chow
  */
 public class Egg extends Item implements Edible {
 

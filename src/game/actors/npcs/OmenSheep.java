@@ -23,6 +23,8 @@ import game.items.Egg;
  * Represents an Omen Sheep, a creature that can lay eggs and be cured of rot.
  * Omen Sheep have a limited lifetime (rot timer) and lay eggs every 7 turns.
  * When cured, they create Inheritrees in surrounding locations.
+ *
+ * modified_by: Jia Qian Chow
  */
 public class OmenSheep extends Actor implements Curable, LayEgg {
     /** Controller that manages behaviors */

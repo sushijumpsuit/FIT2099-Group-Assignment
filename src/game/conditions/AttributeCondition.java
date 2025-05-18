@@ -9,6 +9,9 @@ import game.enums.Comparison;
  * (identified by an enum) and compares it against a threshold
  * using a Comparison operator.
  *
+ * @author Jia Qian Chow
+ *
+ *
  * @param <A> the enum type you use for naming attributes, e.g. BaseActorAttributes
  */
 public class AttributeCondition<A extends Enum<A>>

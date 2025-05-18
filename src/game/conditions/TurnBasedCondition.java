@@ -7,6 +7,8 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * A condition that triggers after a specified number of turns has passed.
  * Can be configured to automatically reset after triggering.
  *
+ * @author Jia Qian Chow
+ *
  * @param <T> The type of object this condition evaluates
  */
 public class TurnBasedCondition<T> implements Condition<T> {

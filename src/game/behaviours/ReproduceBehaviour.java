@@ -12,6 +12,8 @@ import game.conditions.Condition;
 /**
  * Behavior that determines when a creature should reproduce.
  * Checks a condition and creates a ReproduceAction when appropriate.
+ *
+ * @author Jia Qian Chow
  */
 public class ReproduceBehaviour implements Behaviour {
     private final Condition condition;

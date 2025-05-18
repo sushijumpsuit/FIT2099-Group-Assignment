@@ -12,6 +12,8 @@ import game.conditions.Condition;
 /**
  * Behavior that determines when a creature should lay an egg.
  * Checks a condition and creates a LayEggAction when appropriate.
+ *
+ * @author Jia Qian Chow
  */
 public class LayEggBehaviour implements Behaviour {
     private final Condition condition;

@@ -9,6 +9,8 @@ import game.interfaces.Edible;
  * An Action that allows an Actor to consume an Edible item.
  * This action handles the execution of eating and applies the consumption
  * effects defined by the Edible item.
+ *
+ * @author Jia Qian Chow
  */
 public class EatAction extends Action {
     private final Edible food;
