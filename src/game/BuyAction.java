@@ -24,7 +24,7 @@ public class BuyAction extends Action {
     public String execute(Actor buyer, GameMap map) {
         int price = weapon.getPrice(seller);
 
-        if(new BalanceBelowCondition(price).test(buyer,map)){
+        if(new BalanceCondition(Comparison.LESS_THAN,price).test(buyer,map)){
             return buyer + " doesn't have enough runes to buy" + weapon;
         }
 
