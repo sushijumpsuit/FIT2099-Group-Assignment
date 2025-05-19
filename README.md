@@ -9,3 +9,5 @@
   MM     ,M   MM     ,M   MM    ,dP' MM     ,M   M     YMM           MM        MM      MM    MM    M     YMM `Mb.     MM  
 .JMMmmmmMMM .JMMmmmmMMM .JMMmmmdP' .JMMmmmmMMM .JML.    YM         .JMML.    .JMML.  .JMML..JMML..JML.    YM   `"bmmmdPY  
 ```
+
+https://docs.google.com/spreadsheets/d/1OfKtqSDgQXq-SbVNx2G9eFuogDI-nIDC5f5e7GMBy7A/edit?gid=1582995291#gid=1582995291
