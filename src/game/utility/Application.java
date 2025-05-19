@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.actors.npcs.Guts;
 import game.actors.npcs.OmenSheep;
 import game.actors.Player;
 import game.actors.npcs.SpiritGoat;
@@ -67,10 +68,14 @@ public class Application {
         player.addItemToInventory(new Seed("Bloodrose Seed",  new Bloodrose()));
 
         player.addBalance(1000);
+        // adding npcs for req3 & 4
         Sellen sellen = new Sellen();
         MerchantKale kale = new MerchantKale();
+        Guts guts = new Guts();
         gameMap.at(20, 13).addActor(sellen);
         gameMap.at(19,12).addActor(kale);
+        gameMap.at(19,9).addActor(guts);
+
 
         // Add a Spirit Goat (non-hostile; 50 hitpoints, symbol 'y')
         SpiritGoat goat = new SpiritGoat();
