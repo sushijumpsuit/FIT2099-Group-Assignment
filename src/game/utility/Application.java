@@ -10,6 +10,8 @@ import edu.monash.fit2099.engine.positions.World;
 import game.actors.npcs.OmenSheep;
 import game.actors.Player;
 import game.actors.npcs.SpiritGoat;
+import game.actors.npcs.merchants.MerchantKale;
+import game.actors.npcs.merchants.Sellen;
 import game.grounds.*;
 import game.items.Seed;
 import game.items.Talisman;
@@ -64,7 +66,11 @@ public class Application {
         player.addItemToInventory(new Seed("Inheritree Seed", new Inheritree()));
         player.addItemToInventory(new Seed("Bloodrose Seed",  new Bloodrose()));
 
-
+        player.addBalance(1000);
+        Sellen sellen = new Sellen();
+        MerchantKale kale = new MerchantKale();
+        gameMap.at(20, 13).addActor(sellen);
+        gameMap.at(19,12).addActor(kale);
 
         // Add a Spirit Goat (non-hostile; 50 hitpoints, symbol 'y')
         SpiritGoat goat = new SpiritGoat();
