@@ -49,7 +49,7 @@ public class BuyAction extends Action {
         newWeapon.addToInventory(buyer);
         newWeapon.applyingPurchaseEffect(buyer, seller, map);
 
-        return buyer + " buys " + weapon + " from "+ seller + " for " + price + " runes ";
+        return buyer + " buys " + weapon + " from "+ seller + " for " + price + " runes " + " [ Current Balance: " + buyer.getBalance() + " runes ]";
 
     }
 
