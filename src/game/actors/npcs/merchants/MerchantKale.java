@@ -63,13 +63,27 @@ public class MerchantKale extends Actor implements Merchant {
     }
 
 
-
+    /**
+     *
+     * @param actions    collection of possible Actions for this Actor
+     * @param last The Action this Actor took last turn. Can do interesting things in conjunction with Action.getNextAction()
+     * @param map        the map containing the Actor
+     * @param display    the I/O object to which messages may be written
+     * @return the chosen { Action or a DoNothingAction if none
+     */
     @Override
     public Action playTurn(ActionList actions, Action last, GameMap map, Display display) {
         Action next = controller.getAction(this, map);
         return next != null ? next : new DoNothingAction();
     }
 
+    /**
+     *
+     * @param other the Actor that might be performing attack
+     * @param dir  String representing the direction of the other Actor
+     * @param map        current GameMap
+     * @return  an  ActionList containing potential actions
+     */
     @Override
     public ActionList allowableActions(Actor other, String dir, GameMap map) {
         ActionList list = super.allowableActions(other, dir, map);
@@ -88,6 +102,11 @@ public class MerchantKale extends Actor implements Merchant {
     }
 
 
+    /**
+     *
+     * @param buyer The actor who wants to buy items
+     * @return
+     */
     @Override
     public ActionList getBuyAction(Actor buyer) {
         ActionList buyActions = new ActionList();
@@ -101,6 +120,11 @@ public class MerchantKale extends Actor implements Merchant {
         return buyActions;
     }
 
+    /**
+     *
+     * @param item The tradable item to check
+     * @return
+     */
     @Override
     public boolean canSell(Tradable item) {
         return item.canBeSoldBy(this);

@@ -32,6 +32,12 @@ public class AttributeCondition<A extends Enum<A>>
         this.threshold  = threshold;
     }
 
+    /**
+     *
+     * @param actor The subject to test the condition against
+     * @param map The game map providing context for the condition
+     * @return true if the Actor attribute is matching the target threshold based on input operator else return false
+     */
     @Override
     public boolean test(Actor actor, GameMap map) {
         Integer value = actor.getAttribute(attribute);

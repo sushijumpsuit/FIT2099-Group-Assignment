@@ -16,6 +16,7 @@ public class AttackBehaviour implements Behaviour {
 
     /**
      * @param conditions one or more predicates that must *all* pass
+     * @throws IllegalArgumentException if no conditions are provided
      */
     public AttackBehaviour(Condition... conditions) {
         if (conditions.length == 0) {
@@ -24,6 +25,13 @@ public class AttackBehaviour implements Behaviour {
         this.conditions = new ArrayList<>(Arrays.asList(conditions));
     }
 
+    /**
+     *
+     * @param actor the Actor acting
+     * @param map the GameMap containing the Actor
+     * @return an AttackAction() against the first valid target found,
+     *    *     or null if no valid target exists
+     */
     @Override
     public Action getAction(Actor actor, GameMap map) {
         Location here = map.locationOf(actor);
@@ -37,6 +45,12 @@ public class AttackBehaviour implements Behaviour {
     }
 
 
+    /**
+     *
+     * @param target
+     * @param map
+     * @return true if every condition returns true otherwise  false
+     */
     private boolean matchesAll(Actor target, GameMap map) {
         for (Condition cond : conditions) {
             if (!cond.test(target, map)) {
