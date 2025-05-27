@@ -1,6 +1,7 @@
 package game.interfaces;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * Interface for items that can be consumed by actors.
@@ -22,6 +23,6 @@ public interface Edible {
      * @param eater The actor consuming this edible entity
      * @return A description of what happened when the entity was eaten
      */
-    String eaten(Actor eater);
+    String eaten(Actor eater, GameMap map);
 
 }
