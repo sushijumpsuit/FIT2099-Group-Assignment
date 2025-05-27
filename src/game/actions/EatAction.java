@@ -34,7 +34,7 @@ public class EatAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        return food.eaten(actor);
+        return food.eaten(actor, map);
     }
 
     /**
