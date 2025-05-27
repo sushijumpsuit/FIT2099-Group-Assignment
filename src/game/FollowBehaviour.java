@@ -15,10 +15,6 @@ public class FollowBehaviour implements Behaviour {
 
     private Actor followingActor;
 
-    public int order() {
-        return BehaviourPriority.FOLLOW.getValue();
-    }
-
     @Override
     public Action getAction(Actor actor, GameMap map) {
         List<Action> actions = new ArrayList<>();
