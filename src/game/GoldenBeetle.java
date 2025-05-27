@@ -7,19 +7,62 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actions.EatAction;
+import game.actors.LayEgg;
+import game.actors.npcs.NPCController;
+import game.actors.npcs.OmenSheep;
+import game.actors.npcs.StandardNPCController;
+import game.behaviours.LayEggBehaviour;
+import game.behaviours.WanderBehaviour;
+import game.conditions.AlwaysCondition;
+import game.conditions.ConditionEffectTrigger;
+import game.conditions.TurnBasedCondition;
+import game.enums.Ability;
+import game.enums.Status;
+import game.interfaces.Edible;
+import game.interfaces.Effect;
+import game.interfaces.Trigger;
+import game.items.Egg;
 
-public class GoldenBeetle extends Actor implements Hatchable, Edible{
+import java.util.ArrayList;
+import java.util.List;
+
+public class GoldenBeetle extends Actor implements Edible, LayEgg {
 
     private final NPCController controller = new StandardNPCController();
-    int gameTurn = 0;
+
+    private final List<Trigger<Actor>> eatTriggers   = new ArrayList<>();
 
     public GoldenBeetle(){
         super("Golden Beetle", 'b', 25);
         WanderBehaviour wb = new WanderBehaviour();
-        controller.addController(wb.order(), wb);
+        controller.addController(999, wb);
+        controller.addController(500, new LayEggBehaviour(this, new TurnBasedCondition<>(7, true)));
+        activateEatenRule();
+
+    }
+
+    public void activateEatenRule() {
+        this.addEatRule(new ConditionEffectTrigger<>(new AlwaysCondition(), new Effect<>() {
+            @Override
+            public void apply(Actor eater) {
+                eater.modifyAttribute(
+                        BaseActorAttributes.HEALTH,
+                        ActorAttributeOperations.INCREASE,
+                        15
+                );
+                eater.addBalance(1000);
+            }
+        }
+        ));
+    }
+
+    public void addEatRule(Trigger<Actor> t){
+        eatTriggers.add(t);
     }
 
     @Override
@@ -35,55 +78,70 @@ public class GoldenBeetle extends Actor implements Hatchable, Edible{
     }
 
     @Override
-    public void hatchTo(Location currentLocation) {
-        if (!currentLocation.containsAnActor()) {
-            currentLocation.addActor(this);
-        } else {
-            for (Exit exit : currentLocation.getExits()) {
-                if (!exit.getDestination().containsAnActor()
-                        && exit.getDestination().canActorEnter(this)
-                ) {
-                    currentLocation.addActor(this);
-                    break;
+    public Egg layEgg() {
+
+        Egg egg = new Egg("Golden Egg");
+
+        // 1) hatch after 3 turns on the ground
+        egg.addHatchRule(new ConditionEffectTrigger<>(
+                new TurnBasedCondition<>(5, false),
+                new Effect<>() {
+                    @Override
+                    public void apply(Location loc) {
+
+                        boolean nearCursedLand = false;
+
+                        for (Exit exit : loc.getExits()) {
+                            if (!exit.getDestination().getGround().hasCapability(Status.BLESSED_BY_GRACE)
+                            ) {
+                                nearCursedLand = true;
+                                break;
+                            }
+                        }
+
+                        // inside farmer inventory
+
+                        if (nearCursedLand && ) {
+                            egg.spawnBaby(loc, new GoldenBeetle());
+                        }
+
+
+                    }
                 }
-            }
-        }
+        ));
+
+        return egg;
     }
 
     @Override
-    public Egg layEgg() {
+    public ActionList allowableActions(Actor actor, String dir, GameMap map) {
+        ActionList list = super.allowableActions(actor, dir, map);
 
-        if (gameTurn == 5){
-            gameTurn = 0;
-            return(new Egg("Golden Egg", this, 10));
+        if (actor.hasCapability(Ability.CAN_EAT)) {
+            list.add(new EatAction(this));
         }
-        else if (gameTurn < 5)
-        {
-            gameTurn += 1;
-        }
-        return null;
+
+        return list;
     }
 
     @Override
     public String eaten(Actor eater, GameMap map) {
 
-        Location location = map.locationOf(eater);
-
-        for (Exit exit : location.getExits()) {
-            Location eaterLocation = exit.getDestination();
-            if (eaterLocation == location) {
-                map.removeActor(this);
+        for (Trigger<Actor> t : eatTriggers) {
+            if (t.test(eater, null)) {
+                t.fire(eater);
                 break;
             }
         }
 
-        // Increase max health
-        eater.modifyAttribute(BaseActorAttributes.HEALTH,
-                ActorAttributeOperations.INCREASE, 15);
-
-        eater.addBalance(1000);
+        this.unconscious(eater, map);
 
         return eater + " eats " + this + " and gains " + 15 + " health as well as " + 1000 + " runes";
+    }
+
+    @Override
+    public String toString(){
+        return super.toString() + " which immune to time rotter. ";
     }
 
 }
