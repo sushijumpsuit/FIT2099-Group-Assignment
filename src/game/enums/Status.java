@@ -11,6 +11,5 @@ public enum Status {
     CURABLE,
     SEED,
     PLANTABLE_SOIL,
-
     BLESSED_BY_GRACE,
 }
