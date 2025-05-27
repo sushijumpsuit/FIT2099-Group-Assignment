@@ -100,7 +100,7 @@ public class Egg extends Item implements Edible {
      * @return A message describing the consumption
      */
     @Override
-    public String eaten(Actor eater) {
+    public String eaten(Actor eater, GameMap map) {
         for (Trigger<Actor> t : eatTriggers) {
             if (t.test(eater, null)) {
                 t.fire(eater);
