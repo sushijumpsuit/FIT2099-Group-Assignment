@@ -8,13 +8,14 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
+import game.Followable;
 import game.enums.Ability;
 import game.utility.FancyMessage;
 import game.enums.Status;
 import game.weapons.BareFist;
 
 
-public class Player extends Actor implements Followable{
+public class Player extends Actor implements Followable {
 
     boolean spaceToFollow = false;
 
