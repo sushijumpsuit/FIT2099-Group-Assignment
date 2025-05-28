@@ -11,3 +11,28 @@
 ```
 
 https://docs.google.com/spreadsheets/d/1OfKtqSDgQXq-SbVNx2G9eFuogDI-nIDC5f5e7GMBy7A/edit?gid=1582995291#gid=1582995291
+
+
+### A3 REQ3: Affection System
+
+A Lost Traveler ( L ) has wandered into the Valley of Inheritree, separated from their companions during the chaos
+following the Shattering. Alone and uncertain in this dangerous land, the Lost Traveler is wary of strangers but
+desperate for companionship and aid.
+
+The Farmer can choose to help this lost soul by offering gifts and showing kindness. The Lost Traveler's trust and
+behavior will change based on how the Farmer treats them - kindness breeds loyalty, while neglect leads to fearful
+avoidance.
+
+
+#### Key Features
+
+1. Simple Trust System: 0-100 scale, starts at 50
+   Gift Giving: Give any item = +10 trust
+
+2. Two Behaviors:
+   Trusting (50+): Stays close to Farmer, seeks companionship
+   Fearful (0-49): Avoids Farmer, maintains distance
+
+3. Basic Memory: Remembers recent gifts for 5 turns
+
+4. Trust Decay: -2 every 10 turns without gifts
