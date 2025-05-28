@@ -3,18 +3,27 @@ package game.utility;
 import java.util.Arrays;
 import java.util.List;
 
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
-import game.GoldenBeetle;
+import game.actors.npcs.GoldenBeetle;
 import game.actors.npcs.Guts;
 import game.actors.npcs.OmenSheep;
 import game.actors.Player;
 import game.actors.npcs.SpiritGoat;
 import game.actors.npcs.merchants.MerchantKale;
 import game.actors.npcs.merchants.Sellen;
+import game.conditions.AlwaysCondition;
+import game.conditions.ConditionEffectTrigger;
+import game.conditions.TurnBasedCondition;
 import game.grounds.*;
+import game.interfaces.Effect;
+import game.items.Egg;
 import game.items.Seed;
 import game.items.Talisman;
 
@@ -61,21 +70,57 @@ public class Application {
             }
         }
 
-        Player player = new Player("Farmer", '@', 100);
-        world.addPlayer(player, gameMap.at(23, 10));
+        Player player = new Player("Farmer", '@', 206
+        );
+        world.addPlayer(player, gameMap.at(15, 10));
 
 
         player.addItemToInventory(new Seed("Inheritree Seed", new Inheritree()));
         player.addItemToInventory(new Seed("Bloodrose Seed",  new Bloodrose()));
 
         player.addBalance(1000);
-        // adding npcs for req3 & 4
+
         Sellen sellen = new Sellen();
         MerchantKale kale = new MerchantKale();
         Guts guts = new Guts();
-        gameMap.at(20, 13).addActor(sellen);
-        gameMap.at(19,12).addActor(kale);
+        GoldenBeetle goldenBeetle = new GoldenBeetle();
+
+        gameMap.at(15, 11).addActor(sellen);
+        gameMap.at(15,9).addActor(kale);
         gameMap.at(19,9).addActor(guts);
+        gameMap.at(20, 10).addActor(goldenBeetle);
+
+        Egg dummyEgg = new Egg("dummyEgg");
+
+        int healthBoost = 10;
+
+        // 1) hatch after 3 turns on the ground
+        dummyEgg.addHatchRule(new ConditionEffectTrigger<>(
+                new TurnBasedCondition<>(3, false),
+                new Effect<>() {
+                    @Override
+                    public void apply(Location loc) {
+                        dummyEgg.spawnBaby(loc, new OmenSheep());
+                    }
+                }
+        ));
+
+        // 2) eaten from inventory: +10 max HP
+        dummyEgg.addEatRule(new ConditionEffectTrigger<>(
+                new AlwaysCondition(),
+                new Effect<>() {
+                    @Override
+                    public void apply(Actor eater) {
+                        eater.modifyAttributeMaximum(
+                                BaseActorAttributes.HEALTH,
+                                ActorAttributeOperations.INCREASE,
+                                healthBoost
+                        );
+                    }
+                }
+        ));
+
+        gameMap.at(24,10).addItem(dummyEgg);
 
 
         // Add a Spirit Goat (non-hostile; 50 hitpoints, symbol 'y')
@@ -89,8 +134,18 @@ public class Application {
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());
 
-        gameMap.at(25,13).addActor(new GoldenBeetle());
-
         world.run();
+
+        for (String line : FancyMessage.YOU_DIED.split("\n")) {
+            new Display().println(line);
+            try {
+                Thread.sleep(200);
+            } catch (Exception exception) {
+                exception.printStackTrace();
+            }
+        }
+
+
     }
 }
+
