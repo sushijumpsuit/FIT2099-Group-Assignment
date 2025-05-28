@@ -6,6 +6,8 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+
+import game.actors.npcs.GoldenBeetle;
 import game.actors.npcs.OmenSheep;
 import game.actors.npcs.merchants.MerchantType;
 
@@ -101,15 +103,28 @@ public class PurchaseEffects {
         };
     }
 
-    //spawn a golden beetle -- placeholder code only
     public static PurchaseEffect spawnGoldenBeetle(){
         return new PurchaseEffect() {
             @Override
             public void apply(Actor buyer, GameMap map) {
-                return;
+                GoldenBeetle beetle = new GoldenBeetle();
+                Location buyerLocation = map.locationOf(buyer);
+
+                for (Exit exit: buyerLocation.getExits()){
+                    Location destination = exit.getDestination();
+                    if(destination.canActorEnter(beetle) && !destination.containsAnActor()){
+                        destination.addActor(beetle);
+                        return;
+                    }
+                }
+
+                if(buyerLocation.canActorEnter(beetle) && !buyerLocation.containsAnActor()){
+                    buyerLocation.addActor(beetle);
+                }
             }
         };
     }
+
 
 
     /**
@@ -167,6 +182,10 @@ public class PurchaseEffects {
             public void apply(Actor buyer, GameMap map) {
                for (PurchaseEffect effect : effects){
                    effect.apply(buyer, map);
+
+                   if(!buyer.isConscious()){
+                        buyer.unconscious(map);
+                   }
                }
 
             }

@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
+import game.actions.AttackAction;
 import game.enums.Ability;
 import game.enums.Comparison;
 import game.actions.ListenAction;
@@ -15,6 +16,7 @@ import game.conditions.AttributeCondition;
 import game.conditions.Condition;
 import game.actors.npcs.monologues.MonologueHandler;
 import game.actors.npcs.monologues.MonologueProvider;
+import game.enums.Status;
 import game.weapons.BareFist;
 
 /**
@@ -97,6 +99,12 @@ public class Guts extends Actor {
                 && this.hasCapability(Ability.TALKABLE)) {
             list.add(new ListenAction(this,monologueController));
         }
+
+        // 3) If they’re hostile, offer attack:
+        if (other.hasCapability(Status.HOSTILE_TO_ENEMY)) {
+            list.add(new AttackAction(this, dir));
+        }
+
         return list;
     }
 

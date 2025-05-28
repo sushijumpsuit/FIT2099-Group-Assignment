@@ -7,7 +7,9 @@ import edu.monash.fit2099.engine.actors.Actor;
 
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Display;
+import game.actions.AttackAction;
 import game.enums.Ability;
+import game.enums.Status;
 import game.interfaces.Tradable;
 import game.actions.BuyAction;
 import game.actions.ListenAction;
@@ -80,17 +82,23 @@ public class Sellen extends Actor implements Merchant {
      */
     @Override
     public ActionList allowableActions(Actor other, String dir, GameMap map) {
+
         ActionList list = super.allowableActions(other, dir, map);
+
         boolean adjacent = map.locationOf(other).getExits().stream()
                 .anyMatch(e -> e.getDestination().getActor() == this);
-        if (adjacent){
-           if( other.hasCapability(Ability.LISTENER) && this.hasCapability(Ability.TALKABLE)) {
-            list.add(new ListenAction(this,monologueController));
-        }
-           list.add(getBuyAction(other));
-        }
 
+        if (adjacent) {
+            if (other.hasCapability(Ability.LISTENER) && this.hasCapability(Ability.TALKABLE)) {
+                list.add(new ListenAction(this, monologueController));
+            }
 
+            list.add(getBuyAction(other));
+
+            if (other.hasCapability(Status.HOSTILE_TO_ENEMY)) {
+                list.add(new AttackAction(this, dir));
+            }
+        }
         return list;
     }
 
@@ -98,7 +106,7 @@ public class Sellen extends Actor implements Merchant {
     /**
      *
      * @param buyer The actor who wants to buy items
-     * @return
+     * @return ActionList containing BuyActions for this merchant's inventory
      */
     @Override
     public ActionList getBuyAction(Actor buyer) {

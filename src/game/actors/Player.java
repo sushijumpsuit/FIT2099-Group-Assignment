@@ -8,17 +8,26 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
-import game.Followable;
 import game.enums.Ability;
 import game.utility.FancyMessage;
 import game.enums.Status;
 import game.weapons.BareFist;
 
-
-public class Player extends Actor implements Followable {
+/**
+ * This is the class that representing Player and is played by the Player
+ * @author Jia Qian Chow
+ */
+public class Player extends Actor {
 
     boolean spaceToFollow = false;
 
+    /**
+     * constructor
+     *
+     * @param name the farmer name
+     * @param displayChar the character representing farmer in the game
+     * @param hitPoints the farmer's health points
+     */
     public Player(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         // Give the player 200 stamina via the attribute system:
@@ -51,11 +60,6 @@ public class Player extends Actor implements Followable {
     @Override
     public IntrinsicWeapon getIntrinsicWeapon() {
         return new BareFist();
-    }
-
-    @Override
-    public boolean canFollow() {
-        return spaceToFollow;
     }
 
     @Override
