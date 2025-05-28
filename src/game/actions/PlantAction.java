@@ -11,7 +11,10 @@ import game.grounds.Plantable;
 
 import java.util.List;
 
-
+/**
+ * This is the class that represent the plant action acted by the planter
+ * @author Jia Qian Chow
+ */
 public class PlantAction extends Action {
     private final Plantable plantable;
 

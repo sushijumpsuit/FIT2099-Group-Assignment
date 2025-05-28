@@ -2,6 +2,7 @@ package game.enums;
 
 /**
  * Comparison operators for integer attributes.
+ * @author OH QI HEN
  */
 public enum Comparison {
     LESS_THAN {

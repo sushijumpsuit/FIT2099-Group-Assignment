@@ -9,6 +9,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * Used to encapsulate conditional logic for game events, actions, and behaviors.
  *
  * @param <T> The type of subject being tested against (e.g., Actor, Location)
+ *
  */
 @FunctionalInterface
 public interface Condition<T> {

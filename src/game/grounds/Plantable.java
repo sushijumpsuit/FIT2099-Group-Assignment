@@ -9,6 +9,7 @@ import game.enums.SeedType;
 /**
  * Marker interface: this Ground can be planted on.
  * Also declares how to offer PlantActions for any Seed.
+ * @author Jia Qian Chow
  */
 public interface Plantable {
     

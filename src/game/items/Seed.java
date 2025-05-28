@@ -13,11 +13,17 @@ import game.grounds.Plantable;
 import game.enums.Status;
 import game.actions.PlantAction;
 
-
+/**
+ * Class template for seed class
+ *
+ * @author Lim Teck Hong
+ */
 public class Seed extends Item {
     private final Plantable behavior;
 
     /**
+     * constructor
+     *
      * @param name seed name
      * @param plantable a plant
      */

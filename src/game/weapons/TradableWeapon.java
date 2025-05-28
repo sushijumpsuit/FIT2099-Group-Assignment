@@ -1,9 +1,13 @@
 package game.weapons;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.actions.AttackAction;
 import game.actors.npcs.merchants.MerchantEffect;
 import game.actors.npcs.merchants.MerchantType;
+import game.enums.Status;
 import game.interfaces.Tradable;
 import game.effect.PurchaseEffect;
 
@@ -19,7 +23,7 @@ import java.util.Set;
  * @author Shanwu Zhang
  */
 public abstract class TradableWeapon extends WeaponItem implements Tradable {
-    private  Map<MerchantType, MerchantEffect> merchantEffects = new HashMap<>();
+    private Map<MerchantType, MerchantEffect> merchantEffects = new HashMap<>();
     private PurchaseEffect baseEffect;
     private int defaultPrice;
 
@@ -65,10 +69,10 @@ public abstract class TradableWeapon extends WeaponItem implements Tradable {
     }
 
     /**
-     * price getter
+     * Gets the price of this item from a specific merchant.
      *
-     * @param merchant : The merchant selling the item
-     * @return the price of the item
+     * @param merchant The merchant selling the item
+     * @return The price in runes
      */
     @Override
     public int getPrice(Actor merchant) {
@@ -81,37 +85,36 @@ public abstract class TradableWeapon extends WeaponItem implements Tradable {
     }
 
     /**
-     * purchasing effect
+     * Applies effects that occur when this item is purchased.
      *
-     * @param buyer  : The actor buying the item
-     * @param seller : The merchant selling the item
-     * @param map    : the game map
+     * @param buyer The actor buying the item
+     * @param seller The merchant selling the item
+     * @param map The current game map
      */
     @Override
     public void applyingPurchaseEffect(Actor buyer, Actor seller, GameMap map) {
-        // apply base
+// Apply base effect
         baseEffect.apply(buyer, map);
 
-        // apply merchant-specific effect
+
+
+// Apply merchant-specific effect
         for (MerchantType type: MerchantType.values()){
             if(seller.hasCapability(type) && merchantEffects.containsKey(type)){
-                merchantEffects.get(type).applyTo(buyer,map);
+                merchantEffects.get(type).applyTo(buyer, map);
                 break;
             }
         }
-
     }
 
     /**
-     * mark the merchants that can sell the weapon
+     * Checks if this item can be sold by a specific merchant.
      *
-     * @param merchant : The merchant to check
-     * @return true if the merchant can sell this item, fals otherwise
+     * @param merchant The merchant to check
+     * @return true if the merchant can sell this item, false otherwise
      */
     @Override
     public boolean canBeSoldBy(Actor merchant) {
-
-
         for (MerchantType type : MerchantType.values()){
             if(merchant.hasCapability(type) && merchantEffects.containsKey(type)){
                 return true;
@@ -120,12 +123,54 @@ public abstract class TradableWeapon extends WeaponItem implements Tradable {
         return false;
     }
 
+    /**
+     * Creates a copy of this tradable item.
+     * Each weapon must implement this to return a new instance.
+     *
+     * @return A new instance of this tradable item
+     */
     @Override
     public abstract Tradable createCopy();
 
+    /**
+     * Adds this item to the buyer's inventory.
+     *
+     * @param buyer The actor buying the item
+     */
     @Override
     public void addToInventory(Actor buyer) {
         buyer.addItemToInventory(this);
+    }
 
+    @Override
+    public ActionList allowableActions(Actor otherActor, Location location) {
+        ActionList actions = super.allowableActions(otherActor, location);
+
+        Actor owner = null;
+        GameMap map = location.map();
+
+        for (int x: map.getXRange()){
+            for (int y: map.getYRange()){
+                Actor actor = map.at(x,y).getActor();
+                if(actor != null && actor.getItemInventory().contains(this)){
+                    owner = actor;
+                    break;
+
+                }
+            }
+        }
+
+        if(owner != null && owner.hasCapability(Status.HOSTILE_TO_ENEMY)){
+            Location ownerLocation = map.locationOf(owner);
+            Location targetLocation = map.locationOf(otherActor);
+
+            for(edu.monash.fit2099.engine.positions.Exit exit : ownerLocation.getExits()){
+                if(exit.getDestination().equals(targetLocation)){
+                    actions.add(new AttackAction(otherActor,exit.getName(), this));
+                    break;
+                }
+            }
+        }
+        return actions;
     }
 }

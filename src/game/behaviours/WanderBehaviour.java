@@ -8,7 +8,10 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import java.util.List;
 import java.util.Random;
 
-
+/**
+ * This is the WanderBehaviour from A1 that implements Behaviour
+ * @author Jia Qian Chow
+ */
 public class WanderBehaviour implements Behaviour {
     private final Random rand = new Random();
 

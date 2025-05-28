@@ -10,6 +10,10 @@ import game.conditions.Condition;
 
 import java.util.*;
 
+/**
+ * AttackBehaviour class that causes the other surrounding actor to get attacked by the actor
+ * @author OH QI HEN
+ */
 public class AttackBehaviour implements Behaviour {
 
     private final List<Condition> conditions;

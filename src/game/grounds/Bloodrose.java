@@ -8,6 +8,7 @@ import game.enums.SeedType;
 /**
  * `w` : Saps planter on first plant, then hurts neighbours every tick,
  * and also acts as its own Plantable behavior.
+ * @author Jia Qian Chow
  */
 public class Bloodrose extends Ground implements Plantable {
     private boolean sapDone = false;
@@ -31,6 +32,10 @@ public class Bloodrose extends Ground implements Plantable {
             Actor a = exit.getDestination().getActor();
             if (a != null) {
                 a.hurt(10);
+
+                if (!a.isConscious()){
+                    a.unconscious(loc.map());
+                }
             }
         }
     }
