@@ -6,9 +6,15 @@ import edu.monash.fit2099.engine.positions.Ground;
 /**
  * A class representing a wall that cannot be entered by any actor
  * @author Riordan D. Alfredo
+ * modified by:
+ * @author Lim Teck Hong
  */
 public class Wall extends Ground {
 
+    /**
+     * Constructor
+     *
+     */
     public Wall() {
         super('#', "Wall");
     }

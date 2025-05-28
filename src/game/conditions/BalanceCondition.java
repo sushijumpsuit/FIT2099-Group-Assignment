@@ -8,6 +8,8 @@ import game.enums.Comparison;
 /**
  * A Condition that compares an Actor's current rune‐balance
  * against a threshold using a Comparison operator.
+ *
+ * @author OH QI HEN
  */
 public class BalanceCondition implements Condition<Actor> {
     private final Comparison operator;

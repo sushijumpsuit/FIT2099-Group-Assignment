@@ -18,6 +18,7 @@ public class Blight extends Ground implements Curable {
     public Blight() {
         super('x', "Blight");
         addCapability(Status.CURABLE);
+        addCapability(Status.CURSED);
     }
 
     @Override

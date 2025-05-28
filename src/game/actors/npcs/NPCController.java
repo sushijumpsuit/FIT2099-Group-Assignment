@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 /**
  * 1→1 controller for NPC decision‐making.
  * Mirrors your UML: extends engine.Behaviour.
+ * @author Jia Qian Chow
  */
 public interface NPCController {
     Action getAction(Actor actor, GameMap map);

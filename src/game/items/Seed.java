@@ -2,6 +2,8 @@
 
 package game.items;
 
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
@@ -11,11 +13,17 @@ import game.grounds.Plantable;
 import game.enums.Status;
 import game.actions.PlantAction;
 
-
+/**
+ * Class template for seed class
+ *
+ * @author Lim Teck Hong
+ */
 public class Seed extends Item {
     private final Plantable behavior;
 
     /**
+     * constructor
+     *
      * @param name seed name
      * @param plantable a plant
      */
@@ -25,6 +33,8 @@ public class Seed extends Item {
         addCapability(Status.SEED);
         addCapability(plantable.getSeedType());
     }
+
+
 
     /** Offer a PlantAction when on soil. */
     @Override

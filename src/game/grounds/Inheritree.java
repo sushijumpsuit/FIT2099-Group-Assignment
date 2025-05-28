@@ -10,6 +10,7 @@ import game.enums.Status;
 /**
  * `t` : Heals neighbours each turn, and also acts as the Plantable behavior
  * for its own seed.
+ * @author Jia Qian Chow
  */
 public class Inheritree extends Ground implements Plantable {
     private boolean convertedBlight = false;

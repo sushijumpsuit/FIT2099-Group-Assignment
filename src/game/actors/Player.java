@@ -13,9 +13,21 @@ import game.utility.FancyMessage;
 import game.enums.Status;
 import game.weapons.BareFist;
 
-
+/**
+ * This is the class that representing Player and is played by the Player
+ * @author Jia Qian Chow
+ */
 public class Player extends Actor {
 
+    boolean spaceToFollow = false;
+
+    /**
+     * constructor
+     *
+     * @param name the farmer name
+     * @param displayChar the character representing farmer in the game
+     * @param hitPoints the farmer's health points
+     */
     public Player(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         // Give the player 200 stamina via the attribute system:

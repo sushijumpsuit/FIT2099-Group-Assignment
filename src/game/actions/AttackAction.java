@@ -5,7 +5,10 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
 
-
+/**
+ * This is the class that represent the attack action acted by the attacker
+ * @author Jia Qian Chow
+ */
 public class AttackAction extends Action {
 
     /**
@@ -62,7 +65,8 @@ public class AttackAction extends Action {
 
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " attacks " + target + " at " + direction + " with " + (weapon != null ? weapon : "Intrinsic Weapon");
+        return actor + " attacks " + target + " at " + direction + " with "
+                + (weapon != null ? weapon.toString() : actor.getIntrinsicWeapon().toString());
     }
 }
 
