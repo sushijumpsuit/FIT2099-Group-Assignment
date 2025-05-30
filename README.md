@@ -478,7 +478,7 @@ Every 5 turns, emit a soothing pulse that heals 5–10 HP or grants a short “M
 
 
 
-[Approved by Mogana and Chong (30/05/2025)]
+[REQ3 - Approved by Mogana and Chong (30/05/2025)]
 
 
 
