@@ -7,7 +7,6 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import game.actions.AttackAction;
 import game.enums.Ability;
-import game.enums.Comparison;
 import game.actions.ListenAction;
 import game.behaviours.AttackBehaviour;
 import game.behaviours.WanderBehaviour;

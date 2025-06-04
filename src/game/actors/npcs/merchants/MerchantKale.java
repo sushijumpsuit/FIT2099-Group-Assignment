@@ -18,7 +18,6 @@ import game.actors.npcs.StandardNPCController;
 import game.actors.npcs.monologues.MonologueHandler;
 import game.actors.npcs.monologues.MonologueProvider;
 import game.enums.Ability;
-import game.enums.Comparison;
 import game.enums.Status;
 import game.interfaces.Tradable;
 import game.weapons.Broadsword;
