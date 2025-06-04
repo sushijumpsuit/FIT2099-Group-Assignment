@@ -38,7 +38,7 @@ public class Application {
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Blight(),
-                new Wall(), new Floor(), new Soil());
+                new Wall(), new Floor(), new Soil(), new TeleportationCircle());
 
         List<String> map = Arrays.asList(
                 "xxxx...xxxxxxxxxxxxxxxxxxxxxxx........xx",
@@ -57,8 +57,25 @@ public class Application {
                 "xxxxx..xxxxxxxxxxx.........xxxxx......xx",
                 "xxxxx..xxxxxxxxxxxx.......xxxxxx......xx");
 
-        GameMap gameMap = new GameMap("Valley of the Inheritree", groundFactory, map);
-        world.addGameMap(gameMap);
+
+        List<String> limveldMap = Arrays.asList(
+                ".............xxxx",
+                "..............xxx",
+                "................x",
+                ".................",
+                "................x",
+                "...............xx",
+                "..............xxx",
+                "..............xxx",
+                "..............xxx",
+                ".............xxxx",
+                ".............xxxx",
+                "....xxx.....xxxxx",
+                "....xxxx...xxxxxx"
+        );
+
+        GameMap valley = new GameMap("Valley of the Inheritree", groundFactory, map);
+        world.addGameMap(valley);
 
         // BEHOLD, ELDEN THING!
         for (String line : FancyMessage.TITLE.split("\n")) {
@@ -72,7 +89,7 @@ public class Application {
 
         Player player = new Player("Farmer", '@', 206
         );
-        world.addPlayer(player, gameMap.at(15, 10));
+        world.addPlayer(player, valley.at(15, 10));
 
 
         player.addItemToInventory(new Seed("Inheritree Seed", new Inheritree()));
@@ -85,10 +102,10 @@ public class Application {
         Guts guts = new Guts();
         GoldenBeetle goldenBeetle = new GoldenBeetle();
 
-        gameMap.at(15, 11).addActor(sellen);
-        gameMap.at(15,9).addActor(kale);
-        gameMap.at(19,9).addActor(guts);
-        gameMap.at(20, 10).addActor(goldenBeetle);
+        valley.at(15, 11).addActor(sellen);
+        valley.at(15,9).addActor(kale);
+        valley.at(19,9).addActor(guts);
+        valley.at(20, 10).addActor(goldenBeetle);
 
         Egg dummyEgg = new Egg("dummyEgg");
 
@@ -120,20 +137,33 @@ public class Application {
                 }
         ));
 
-        gameMap.at(24,10).addItem(dummyEgg);
+        valley.at(24,10).addItem(dummyEgg);
 
 
         // Add a Spirit Goat (non-hostile; 50 hitpoints, symbol 'y')
         SpiritGoat goat = new SpiritGoat();
-        gameMap.at(23, 14).addActor(goat);
+        valley.at(23, 14).addActor(goat);
 
         // Add an Omen Sheep (non-hostile; 75 hitpoints, symbol 'm')
         OmenSheep sheep = new OmenSheep();
-        gameMap.at(23, 13).addActor(sheep);
+        valley.at(23, 13).addActor(sheep);
 
         // game setup
-        gameMap.at(24, 11).addItem(new Talisman());
+        valley.at(24, 11).addItem(new Talisman());
 
+        // Create and add Limveld map
+        GameMap limveld = new GameMap("Limveld", groundFactory, limveldMap);
+        world.addGameMap(limveld);
+
+        // Setup teleportation portals
+        TeleportationCircle valleyPortal = new TeleportationCircle();
+        TeleportationCircle limveldPortal = new TeleportationCircle();
+
+        valley.at(15, 10).setGround(valleyPortal);
+        limveld.at(5, 5).setGround(limveldPortal);
+
+        valleyPortal.setDestination(limveld.at(5, 5), "Limveld");
+        limveldPortal.setDestination(valley.at(25, 10), "Valley");
         world.run();
 
         for (String line : FancyMessage.YOU_DIED.split("\n")) {
