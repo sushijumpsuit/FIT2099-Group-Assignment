@@ -21,7 +21,7 @@ public interface MonologueProvider {
      * @param cond  a predicate that tests the listener and map
      * @param lines one or more lines to speak if {@code cond} passes
      */
-    void addMonologueBranch(Condition<Actor> cond, String... lines);
+    void addMonologueBranch(Condition cond, String... lines);
 
 
     /**
