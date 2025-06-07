@@ -21,7 +21,7 @@ import game.interfaces.Curable;
  *
  * modified_by:  Jia Qian Chow
  */
-public class SpiritGoat extends Actor implements Curable, Reproduce {
+public class SpiritGoat extends SentientCreature implements Curable, Reproduce {
     /** Controller that manages behaviors */
     private final NPCController controller = new StandardNPCController();
 
@@ -31,39 +31,66 @@ public class SpiritGoat extends Actor implements Curable, Reproduce {
     /** Counter to track total goats created for unique naming */
     private static int goatCounter = 0;
 
+    private int vitality = 10; // how much life force this goat has
+
     /**
      * Constructor for SpiritGoat.
      * Sets up wandering behavior and reproduction behavior triggered by blessed entities.
      */
-    public SpiritGoat() {
-        super(("Spirit Goat " + ++goatCounter) , 'y', 50);
+    public SpiritGoat(CreaturePersonality personality) {
+        super(("Spirit Goat " + ++goatCounter) , 'y', 50,personality);
         addCapability(Status.CURABLE);
-        WanderBehaviour wb = new WanderBehaviour();
-        controller.addController(999, wb);
-        controller.addController(500, new ReproduceBehaviour(
-                this,
-                new AdjacentCapabilityCondition<>(Status.BLESSED_BY_GRACE)));
+
+
+        addInstinct(new WanderBehaviour());
+        addInstinct(new ReproduceBehaviour(this,  new AdjacentCapabilityCondition<>(Status.BLESSED_BY_GRACE)));
+
+    }
+
+    /**
+     * Creates a methodical Spirit Goat (A2 behavior).
+     * This goat has a systematic, organized personality.
+     */
+    public static SpiritGoat bornMethodical() {
+        return new SpiritGoat(new MethodicalPersonality());
+    }
+
+    /**
+     * Creates an impulsive Spirit Goat (REQ1 behavior).
+     * This goat has a spontaneous, impulsive personality.
+     */
+    public static SpiritGoat bornImpulsive() {
+        return new SpiritGoat(new ImpulsivePersonality());
+    }
+
+    /**
+     * Creates an adaptive Spirit Goat.
+     * This goat learns and adapts from experience.
+     */
+    public static SpiritGoat bornAdaptive() {
+        return new SpiritGoat(new AdaptivePersonality());
     }
 
 
+
+
+
     /**
-     * Determines the goat's action for the current turn.
-     * Decrements rot timer and removes the goat if timer reaches zero.
+     * Template method for subclasses to handle their lifecycle.
      *
-     * @param actions List of possible actions
-     * @param last The last action performed
      * @param map The game map
-     * @param display The display
-     * @return The action to be performed this turn
+     * @return true if the creature should continue living
      */
     @Override
-    public Action playTurn(ActionList actions, Action last, GameMap map, Display display) {
-        if (--rotTimer <= 0) {
+    protected boolean isAlive(GameMap map) {
+        vitality--;
+
+        if (vitality <= 0) {
             map.removeActor(this);
-            return new DoNothingAction();
+            return false;
         }
-        Action a = controller.getAction(this, map);
-        return (a != null) ? a : new DoNothingAction();
+
+        return true;
     }
 
     /**
@@ -104,7 +131,13 @@ public class SpiritGoat extends Actor implements Curable, Reproduce {
      */
     @Override
     public Actor reproduce() {
-        return new SpiritGoat();
+        // Offspring tend to inherit similar personalities but can vary
+        // This shows object thinking - the parent influences the child's nature
+        if (Math.random() < 0.7) {
+            return SpiritGoat.bornMethodical(); // Most offspring are methodical
+        } else {
+            return SpiritGoat.bornImpulsive(); // Some are impulsive
+        }
     }
 
     /**
