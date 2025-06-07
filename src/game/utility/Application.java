@@ -19,7 +19,6 @@ import game.actors.npcs.SpiritGoat;
 import game.actors.npcs.merchants.MerchantKale;
 import game.actors.npcs.merchants.Sellen;
 import game.conditions.AlwaysCondition;
-import game.conditions.ConditionEffectTrigger;
 import game.conditions.TurnBasedCondition;
 import game.grounds.*;
 import game.interfaces.Effect;
@@ -94,31 +93,7 @@ public class Application {
 
         int healthBoost = 10;
 
-        // 1) hatch after 3 turns on the ground
-        dummyEgg.addHatchRule(new ConditionEffectTrigger<>(
-                new TurnBasedCondition<>(3, false),
-                new Effect<>() {
-                    @Override
-                    public void apply(Location loc) {
-                        dummyEgg.spawnBaby(loc, new OmenSheep());
-                    }
-                }
-        ));
 
-        // 2) eaten from inventory: +10 max HP
-        dummyEgg.addEatRule(new ConditionEffectTrigger<>(
-                new AlwaysCondition(),
-                new Effect<>() {
-                    @Override
-                    public void apply(Actor eater) {
-                        eater.modifyAttributeMaximum(
-                                BaseActorAttributes.HEALTH,
-                                ActorAttributeOperations.INCREASE,
-                                healthBoost
-                        );
-                    }
-                }
-        ));
 
         gameMap.at(24,10).addItem(dummyEgg);
 
