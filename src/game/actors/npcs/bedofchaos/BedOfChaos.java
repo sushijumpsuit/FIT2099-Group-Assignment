@@ -49,6 +49,10 @@ public class BedOfChaos extends Actor implements Growing {
 
     @Override
     public int getTotalAttackBonus() {
-        return 0;
+        int total = 0;
+        for (TreePart treePart: treeParts) {
+            total += treePart.getAttackBonus();
+        }
+        return total;
     }
 }
