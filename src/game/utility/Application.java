@@ -19,7 +19,6 @@ import game.actors.npcs.SpiritGoat;
 import game.actors.npcs.merchants.MerchantKale;
 import game.actors.npcs.merchants.Sellen;
 import game.conditions.AlwaysCondition;
-import game.conditions.ConditionEffectTrigger;
 import game.conditions.TurnBasedCondition;
 import game.grounds.*;
 import game.interfaces.Effect;

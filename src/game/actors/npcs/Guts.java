@@ -6,13 +6,13 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import game.actions.AttackAction;
+import game.conditions.HealthAboveCondition;
+import game.conditions.HealthBelowCondition;
 import game.enums.Ability;
-import game.enums.Comparison;
 import game.actions.ListenAction;
 import game.behaviours.AttackBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.conditions.AlwaysCondition;
-import game.conditions.AttributeCondition;
 import game.conditions.Condition;
 import game.actors.npcs.monologues.MonologueHandler;
 import game.actors.npcs.monologues.MonologueProvider;
@@ -45,19 +45,16 @@ public class Guts extends Actor {
     public Guts() {
         super("Guts", 'g', 500);
 
-        Condition<Actor> hpBelow50 = new AttributeCondition<>(
-                BaseActorAttributes.HEALTH, Comparison.LESS_THAN, 50
-        );
 
-        monologueController.addMonologueBranch(hpBelow50,
-                "WEAK! TOO WEAK TO FIGHT ME!");
+        monologueController.addMonologueBranch(
+                new HealthBelowCondition(50),
+                "WEAK! TOO WEAK TO FIGHT ME!"
+        );
 
         monologueController.addMonologueBranch(new AlwaysCondition(),
                 "RAAAAGH!", "I’LL CRUSH YOU ALL!");
 
-        Condition<Actor> hpAbove50 = new AttributeCondition<>(
-                BaseActorAttributes.HEALTH, Comparison.GREATER_THAN, 50
-        );
+        Condition hpAbove50 = new HealthAboveCondition(50);
 
         controller.addController( 555, new AttackBehaviour(hpAbove50));
         controller.addController(999, new WanderBehaviour());
