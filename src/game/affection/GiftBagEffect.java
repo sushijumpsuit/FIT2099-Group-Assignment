@@ -5,7 +5,10 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
 
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Map;
+import java.util.Queue;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -36,10 +39,6 @@ public class GiftBagEffect extends StatusEffect {
     }
 
 
-    /** Open and take out the oldest gift, or null. */
-    public Gift openBag() {
-        return bag.retrieve();
-    }
 
     /** Number of gifts currently stored. */
     public int bagSize() {
@@ -51,5 +50,13 @@ public class GiftBagEffect extends StatusEffect {
         if (++tickCounter % 10 == 0 && bag.size() > bag.capacity() / 2) {
             bag.retrieve();
         }
+    }
+
+    public boolean removeGift(Gift gift) {
+        return bag.remove(gift);
+    }
+
+    public Collection<Gift> peekAll() {
+        return bag.peekAll();
     }
 }
