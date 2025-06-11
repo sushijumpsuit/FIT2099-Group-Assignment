@@ -9,7 +9,7 @@ import game.actions.CureAction;
 import game.actors.Reproduce;
 import game.behaviours.ReproduceBehaviour;
 import game.behaviours.WanderBehaviour;
-import game.conditions.AdjacentCapabilityCondition;
+import game.conditions.AdjacentStatusCondition;
 import game.enums.Status;
 import game.interfaces.Curable;
 
@@ -43,7 +43,7 @@ public class SpiritGoat extends SentientCreature implements Curable, Reproduce {
 
 
         addInstinct(new WanderBehaviour());
-        addInstinct(new ReproduceBehaviour(this,  new AdjacentCapabilityCondition<>(Status.BLESSED_BY_GRACE)));
+        addInstinct(new ReproduceBehaviour(this,  new AdjacentStatusCondition(Status.BLESSED_BY_GRACE)));
 
     }
 
@@ -110,13 +110,13 @@ public class SpiritGoat extends SentientCreature implements Curable, Reproduce {
     @Override
     public ActionList allowableActions(Actor other, String dir, GameMap map) {
         ActionList list = super.allowableActions(other, dir, map);
-       
+
 
         if (other.hasCapability(Status.TALISMAN)) {
             list.add(new CureAction(this, dir));
         }
 
-       
+
         if (other.hasCapability(Status.HOSTILE_TO_ENEMY)) {
             list.add(new AttackAction(this, dir));
         }
