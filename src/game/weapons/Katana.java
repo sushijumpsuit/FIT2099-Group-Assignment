@@ -6,7 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import game.actors.npcs.merchants.MerchantType;
 import game.effect.ModifyAttributeEffect;
 import game.effect.ModifyMaxAttributeEffect;
-import game.effect.PurchaseEffect;
+import game.effect.Effect;
 import game.effect.SpawnOmenSheepEffect;
 import game.interfaces.Tradable;
 
@@ -39,17 +39,17 @@ public class Katana extends TradableWeapon {
         );
 
         // Prepare the three “sub‐effects” that only occur when sold by SELLEN:
-        PurchaseEffect heal10        = new ModifyAttributeEffect(
+        Effect heal10        = new ModifyAttributeEffect(
                 BaseActorAttributes.HEALTH,
                 ActorAttributeOperations.INCREASE,
                 10
         );
-        PurchaseEffect buffStamina20 = new ModifyMaxAttributeEffect(
+        Effect buffStamina20 = new ModifyMaxAttributeEffect(
                 BaseActorAttributes.STAMINA,
                 ActorAttributeOperations.INCREASE,
                 20
         );
-        PurchaseEffect spawnSheep    = new SpawnOmenSheepEffect();
+        Effect spawnSheep    = new SpawnOmenSheepEffect();
 
         // Create a CompositePurchaseEffect that runs those three in order:
         CompositePurchaseEffect sellenOnlyEffects = new CompositePurchaseEffect(

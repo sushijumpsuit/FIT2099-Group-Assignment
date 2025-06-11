@@ -5,11 +5,11 @@ import edu.monash.fit2099.engine.positions.*;
 import game.actors.npcs.GoldenBeetle;
 
 /** Spawns a GoldenBeetle adjacent to the buyer. */
-public class SpawnGoldenBeetleEffect implements PurchaseEffect {
+public class SpawnGoldenBeetleEffect implements Effect {
     @Override
-    public void apply(Actor buyer, GameMap map) {
+    public void apply(Actor actor, GameMap map) {
         GoldenBeetle beetle =  GoldenBeetle.bornMethodical();
-        Location buyerLoc = map.locationOf(buyer);
+        Location buyerLoc = map.locationOf(actor);
 
         for (Exit e : buyerLoc.getExits()) {
             Location dest = e.getDestination();
@@ -18,7 +18,7 @@ public class SpawnGoldenBeetleEffect implements PurchaseEffect {
                 return;
             }
         }
-        // If nowhere adjacent, try buyer’s tile
+        // If nowhere adjacent, try actor’s tile
         if (buyerLoc.canActorEnter(beetle)) {
             buyerLoc.addActor(beetle);
         }

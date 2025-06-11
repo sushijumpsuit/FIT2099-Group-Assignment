@@ -9,12 +9,12 @@ import edu.monash.fit2099.engine.positions.GameMap;
  *
  * @author Shanwu Zhang
  */
-public interface PurchaseEffect {
+public interface Effect {
     /**
-     * Applies the purchase effect to the buyer.
+     * Applies the purchase effect to the actor.
      *
-     * @param buyer The actor buying the item
+     * @param actor The actor buying the item
      * @param map The current game map
      */
-    void apply(Actor buyer, GameMap map);
+    void apply(Actor actor, GameMap map);
 }

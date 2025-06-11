@@ -6,9 +6,9 @@ import game.actors.npcs.OmenSheep;
 import game.actors.npcs.merchants.MerchantType;
 
 /** Finds Sellen on the map and spawns an OmenSheep next to her. */
-public class SpawnOmenSheepEffect implements PurchaseEffect {
+public class SpawnOmenSheepEffect implements Effect {
     @Override
-    public void apply(Actor buyer, GameMap map) {
+    public void apply(Actor actor, GameMap map) {
         OmenSheep sheep = OmenSheep.bornMethodical();
         Actor sellen = null;
         Location sellenLoc = null;
