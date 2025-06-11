@@ -4,16 +4,16 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
+import game.actions.AttackAction;
 import game.actors.npcs.NPCController;
 import game.actors.npcs.StandardNPCController;
 import game.behaviours.AttackBehaviour;
 import game.behaviours.GrowBehaviour;
 import game.conditions.AlwaysCondition;
 import game.conditions.SurroundingContainsActorCondition;
+import game.enums.Status;
 import game.interfaces.Growing;
 import game.weapons.AdaptiveWeapon;
 
@@ -40,6 +40,18 @@ public class BedOfChaos extends Actor implements Growing {
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         Action action = controller.getAction(this, map);
         return (action != null) ? action : new DoNothingAction();
+    }
+
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = super.allowableActions(otherActor, direction, map);
+
+        // If the other actor is hostile, they can attack this boss
+        if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)) {
+            actions.add(new AttackAction(this, direction));
+        }
+
+        return actions;
     }
 
 
