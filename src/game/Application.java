@@ -1,4 +1,4 @@
-package game.utility;
+package game;
 
 import java.util.Arrays;
 import java.util.List;
@@ -18,6 +18,7 @@ import game.actors.npcs.merchants.Sellen;
 import game.grounds.*;
 import game.items.Seed;
 import game.items.Talisman;
+import game.utility.FancyMessage;
 
 /**
  * The main class to setup and run the game.
