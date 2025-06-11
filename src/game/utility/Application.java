@@ -3,26 +3,19 @@ package game.utility;
 import java.util.Arrays;
 import java.util.List;
 
-import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.npcs.GoldenBeetle;
 import game.actors.npcs.Guts;
 import game.actors.npcs.OmenSheep;
 import game.actors.Player;
 import game.actors.npcs.SpiritGoat;
+import game.actors.npcs.bedofchaos.BedOfChaos;
 import game.actors.npcs.merchants.MerchantKale;
 import game.actors.npcs.merchants.Sellen;
-import game.conditions.AlwaysCondition;
-import game.conditions.TurnBasedCondition;
 import game.grounds.*;
-import game.interfaces.Effect;
-import game.items.Egg;
 import game.items.Seed;
 import game.items.Talisman;
 
@@ -138,6 +131,11 @@ public class Application {
         limveld.at(9, 9).addActor(methodicalBeetle);
         limveld.at(10, 10).addActor(impulsiveBeetle);
         limveld.at(12, 8).addActor(adaptiveGoat);
+
+
+        // REQ2 creatures (Bed of Chaos)
+        BedOfChaos bedOfChaos = new BedOfChaos();
+        limveld.at(22,7).addActor(bedOfChaos);
 
         // Game setup items
         valley.at(24, 11).addItem(new Talisman());
