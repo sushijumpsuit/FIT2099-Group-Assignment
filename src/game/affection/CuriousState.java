@@ -2,6 +2,7 @@ package game.affection;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.StatusEffect;
 import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
@@ -9,12 +10,12 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * getAction(...) → BeaconTrailAction (guide the Farmer).
  */
 public class CuriousState implements TrustState {
-    private final TrustManagerStatusEffect tm;
+    private final TrustManager tm;
     private int turnCounter = 0;
     private static final int PAUSE_MIN = 3;
     private static final int PAUSE_MAX = 4;
 
-    public CuriousState(TrustManagerStatusEffect tm) {
+    public CuriousState(TrustManager tm) {
         this.tm = tm;
     }
 
