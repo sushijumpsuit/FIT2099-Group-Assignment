@@ -42,10 +42,48 @@ public class BedOfChaos extends Actor implements Growing {
         return (action != null) ? action : new DoNothingAction();
     }
 
+
     @Override
     public String grow(GameMap map) {
-        return null;
+        Display display = new Display();
+        Random random = new Random();
+
+        TreePart newPart;
+        if (random.nextBoolean()) {
+            newPart = new Branch();
+        } else {
+            newPart = new Leaf();
+        }
+        display.println(this + " is growing...");
+        display.println("It grows a " + newPart);
+        treeParts.add(newPart);
+
+        List<TreePart> newGrowth = new ArrayList<>();
+
+        for (TreePart part : treeParts) {
+            TreePart grown = part.grow();
+            String effectOutput = part.performSpecialAction(this, map);
+
+            if (effectOutput != null) {
+                display.println(effectOutput);
+            }
+
+            if (grown != null) {
+                display.println(part +" is growing...");
+                newGrowth.add(grown);
+                display.println("It grows a " + grown);
+
+                String newGrownOutput = grown.performSpecialAction(this, map);
+
+                if (newGrownOutput != null) {
+                    display.println(newGrownOutput);
+                }
+            }
+        }
+        treeParts.addAll(newGrowth);
+        return "End of growth for this round. Bed of Chaos is inevitable !";
     }
+
 
     @Override
     public int getTotalAttackBonus() {
