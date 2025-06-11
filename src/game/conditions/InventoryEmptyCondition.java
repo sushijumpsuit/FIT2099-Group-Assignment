@@ -1,12 +1,13 @@
-// file: game/condition/InventoryEmptyCondition.java
 package game.conditions;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.*;
 
-/** True when actor’s inventory is empty. */
-public class InventoryEmptyCondition implements Condition<Actor> {
-    @Override public boolean test(Actor actor, GameMap map) {
+/** True if actor’s inventory is empty */
+public class InventoryEmptyCondition implements Condition {
+    @Override
+    public boolean appliesTo(Actor actor, Location loc, GameMap map) {
+        if (actor == null) return false;
         return actor.getItemInventory().isEmpty();
     }
 }

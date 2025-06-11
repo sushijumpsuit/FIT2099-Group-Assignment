@@ -10,15 +10,15 @@ import game.actions.BuyAction;
 import game.actions.ListenAction;
 import game.behaviours.WanderBehaviour;
 import game.conditions.AdjacentCapabilityCondition;
+
 import game.conditions.AlwaysCondition;
-import game.conditions.BalanceCondition;
+import game.conditions.BalanceBelowCondition;
 import game.conditions.InventoryEmptyCondition;
 import game.actors.npcs.NPCController;
 import game.actors.npcs.StandardNPCController;
 import game.actors.npcs.monologues.MonologueHandler;
 import game.actors.npcs.monologues.MonologueProvider;
 import game.enums.Ability;
-import game.enums.Comparison;
 import game.enums.Status;
 import game.interfaces.Tradable;
 import game.weapons.Broadsword;
@@ -38,16 +38,16 @@ public class MerchantKale extends Actor implements Merchant {
     public MerchantKale() {
         super("Merchant Kale", 'k', 200);
 
-        monologueController.addMonologueBranch( new BalanceCondition(Comparison.LESS_THAN, 500),
+        monologueController.addMonologueBranch( new BalanceBelowCondition(500),
                 "Ah, hard times, I see. Keep your head low and your blade sharp.");
 
         monologueController.addMonologueBranch(new InventoryEmptyCondition(),
                 "Not a scrap to your name? Even a farmer should carry a trinket or two.");
 
         monologueController.addMonologueBranch(
-                (actor, map) ->
-                        new AdjacentCapabilityCondition<>(Status.CURABLE)
-                                .test(map.locationOf(actor), map),
+
+                        new AdjacentCapabilityCondition<>(Status.CURSED)
+                ,
                 "Rest by the flame when you can, friend. These lands will wear you thin."
         );
 
