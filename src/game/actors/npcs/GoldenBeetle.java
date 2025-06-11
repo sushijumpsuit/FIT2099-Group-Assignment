@@ -6,7 +6,9 @@ import game.actions.EatAction;
 import game.actions.LayEggAction;
 import game.actors.LayEgg;
 import game.behaviours.FollowBehaviour;
+import game.behaviours.LayEggBehaviour;
 import game.behaviours.WanderBehaviour;
+import game.conditions.TurnBasedCondition;
 import game.enums.Ability;
 import game.enums.Status;
 import game.interfaces.Edible;
@@ -25,7 +27,7 @@ import edu.monash.fit2099.engine.displays.Display;
  *
  * author Lim Teck Hong
  */
-public class GoldenBeetle extends Actor implements LayEgg, Edible {
+public class GoldenBeetle extends SentientCreature implements LayEgg, Edible {
 
     private static final char   SYMBOL           = 'b';
     private static final int    MAX_HP           = 25;
@@ -34,29 +36,47 @@ public class GoldenBeetle extends Actor implements LayEgg, Edible {
     private static final int    RUNES_GRANT      = 1000;
     private static final int    PRIORITY_FOLLOW  = 0;
     private static final int    PRIORITY_WANDER  = 100;
-
+    private static int beetleCount = 0;
     private final NPCController controller = new StandardNPCController();
     private int eggTimer = EGG_FREQUENCY;
 
-    public GoldenBeetle() {
-        super("Golden Beetle", SYMBOL, MAX_HP);
+    public GoldenBeetle(CreaturePersonality creaturePersonality) {
+        super("Golden Beetle", SYMBOL, MAX_HP,creaturePersonality);
 
         addCapability(Ability.FOLLOWABLE);
-        controller
-                .addController(PRIORITY_FOLLOW, new FollowBehaviour())
-                .addController(PRIORITY_WANDER, new WanderBehaviour());
+        // Golden Beetle instincts
+        addInstinct(new FollowBehaviour());
+        addInstinct(new WanderBehaviour());
+        addInstinct(new LayEggBehaviour(this, new TurnBasedCondition<>(5, true)));
     }
 
+
+    /**
+     * Template method for subclasses to handle their lifecycle.
+     *
+     * @param map The game map
+     * @return true if the creature should continue living
+     */
     @Override
-    public Action playTurn(ActionList actions, Action last, GameMap map, Display display) {
-        // 1) If it's time, lay an egg and spend the turn doing nothing:
+    protected boolean isAlive(GameMap map) {
+        // Handle egg laying timing
         if (--eggTimer <= 0) {
             eggTimer = EGG_FREQUENCY;
-            return new LayEggAction(this);
+            // Lay egg logic would go here
         }
-        // 2) Otherwise, delegate to your NPCController:
-        Action next = controller.getAction(this, map);
-        return (next != null) ? next : new DoNothingAction();
+        return true; // Golden beetles don't die from age
+    }
+
+    public static GoldenBeetle bornMethodical() {
+        return new GoldenBeetle(new MethodicalPersonality());
+    }
+
+    public static GoldenBeetle bornImpulsive() {
+        return new GoldenBeetle(new ImpulsivePersonality());
+    }
+
+    public static GoldenBeetle bornAdaptive() {
+        return new GoldenBeetle(new AdaptivePersonality());
     }
 
     @Override
@@ -67,9 +87,20 @@ public class GoldenBeetle extends Actor implements LayEgg, Edible {
                 new AdjacentCapabilityCondition<>(Status.CURSED),
                 new Effect<Location>() {
                     @Override public void apply(Location loc) {
+
+                        GoldenBeetle baby;
+                        double random = Math.random();
+                        if (random < 0.6) {
+                            baby = GoldenBeetle.bornMethodical();  // 60% methodical
+                        } else if (random < 0.9) {
+                            baby = GoldenBeetle.bornImpulsive();   // 30% impulsive
+                        } else {
+                            baby = GoldenBeetle.bornAdaptive();    // 10% adaptive
+                        }
+
+                        egg.spawnBaby(loc, baby);
                         Display display = new Display();
-                        egg.spawnBaby(loc, new GoldenBeetle());
-                        display.println("An egg of golden beetle has hatched");
+                        display.println("A " + baby.toString() + " has hatched from an egg!");
                     }
                 }
         ));

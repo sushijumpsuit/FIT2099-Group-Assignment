@@ -1,8 +1,11 @@
 package game.weapons;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import game.actors.npcs.merchants.MerchantType;
-import game.effect.PurchaseEffects;
+import game.effect.ModifyAttributeEffect;
+import game.effect.SpawnGoldenBeetleEffect;
 import game.interfaces.Tradable;
 
 /**
@@ -18,14 +21,38 @@ public class DragonSlayerGreatsword extends TradableWeapon {
      * and merchant-specific effects.
      */
     public DragonSlayerGreatsword() {
-        super("DragonSlayer Greatsword", 'D', 70,"strikes",75,
-                1500, PurchaseEffects.increaseMaxHealth(15));
+        super(
+                "DragonSlayer Greatsword",
+                'D',
+                70,
+                "strikes",
+                75,
+                1500,
+                // Base effect: heal the buyer by 15 HP
+                new ModifyAttributeEffect(
+                        BaseActorAttributes.HEALTH,
+                        ActorAttributeOperations.INCREASE,
+                        15
+                )
+        );
 
-        //Sellen's effect - sqpawn a Golden Beetle(implement after merge task 2 into)
-        addMerchantEffect(MerchantType.SELLEN,1500,PurchaseEffects.spawnGoldenBeetle());
+        // Sellen’s override: price 1500, spawn Golden Beetle
+        addMerchantEffect(
+                MerchantType.SELLEN,
+                1500,
+                new SpawnGoldenBeetleEffect()
+        );
 
-        //Kale's effect
-        addMerchantEffect(MerchantType.KALE, 1700, PurchaseEffects.restoreStamina(20));
+        // Kale’s override: price 1700, restore stamina +20
+        addMerchantEffect(
+                MerchantType.KALE,
+                1700,
+                new ModifyAttributeEffect(
+                        BaseActorAttributes.STAMINA,
+                        ActorAttributeOperations.INCREASE,
+                        20
+                )
+        );
     }
 
     /**

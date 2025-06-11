@@ -36,10 +36,11 @@ public class Application {
 
         World world = new World(new Display());
 
+        // Include TeleportationCircle in ground factory
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Blight(),
-                new Wall(), new Floor(), new Soil());
+                new Wall(), new Floor(), new Soil(), new TeleportationCircle());
 
-        List<String> map = Arrays.asList(
+        List<String> valleyMap = Arrays.asList(
                 "xxxx...xxxxxxxxxxxxxxxxxxxxxxx........xx",
                 "xxx.....xxxxxxx..xxxxxxxxxxxxx.........x",
                 "..........xxxx....xxxxxxxxxxxxxx.......x",
@@ -56,8 +57,26 @@ public class Application {
                 "xxxxx..xxxxxxxxxxx.........xxxxx......xx",
                 "xxxxx..xxxxxxxxxxxx.......xxxxxx......xx");
 
-        GameMap gameMap = new GameMap("Valley of the Inheritree", groundFactory, map);
-        world.addGameMap(gameMap);
+        List<String> limveldMap = Arrays.asList(
+                ".............xxxx",
+                "..............xxx",
+                "................x",
+                ".................",
+                "................x",
+                "...............xx",
+                "..............xxx",
+                "..............xxx",
+                "..............xxx",
+                ".............xxxx",
+                ".............xxxx",
+                "....xxx.....xxxxx",
+                "....xxxx...xxxxxx"
+        );
+
+        GameMap valley = new GameMap("Valley of the Inheritree", groundFactory, valleyMap);
+        GameMap limveld = new GameMap("Limveld", groundFactory, limveldMap);
+        world.addGameMap(valley);
+        world.addGameMap(limveld);
 
         // BEHOLD, ELDEN THING!
         for (String line : FancyMessage.TITLE.split("\n")) {
@@ -71,7 +90,7 @@ public class Application {
 
         Player player = new Player("Farmer", '@', 206
         );
-        world.addPlayer(player, gameMap.at(15, 10));
+        world.addPlayer(player, valley.at(15, 10));
 
 
         player.addItemToInventory(new Seed("Inheritree Seed", new Inheritree()));
@@ -82,32 +101,46 @@ public class Application {
         Sellen sellen = new Sellen();
         MerchantKale kale = new MerchantKale();
         Guts guts = new Guts();
-        GoldenBeetle goldenBeetle = new GoldenBeetle();
 
-        gameMap.at(15, 11).addActor(sellen);
-        gameMap.at(15,9).addActor(kale);
-        gameMap.at(19,9).addActor(guts);
-        gameMap.at(20, 10).addActor(goldenBeetle);
+        valley.at(15, 11).addActor(sellen);
+        valley.at(15, 9).addActor(kale);
+        valley.at(19, 9).addActor(guts);
 
-        Egg dummyEgg = new Egg("dummyEgg");
+        // Setup teleportation circles
+        TeleportationCircle valleyPortal = new TeleportationCircle();
+        TeleportationCircle limveldPortal = new TeleportationCircle();
 
-        int healthBoost = 10;
+        valley.at(17, 10).setGround(valleyPortal);
+        limveld.at(5, 5).setGround(limveldPortal);
 
+        valleyPortal.setDestination(limveld.at(5, 5), "Limveld");
+        limveldPortal.setDestination(valley.at(25, 10), "Valley");
 
+        // REQ1: Create creatures with different personalities
+        // A2-style creatures (methodical personalities)
+        SpiritGoat methodicalGoat = SpiritGoat.bornMethodical();
+        OmenSheep methodicalSheep = OmenSheep.bornMethodical();
+        GoldenBeetle methodicalBeetle = GoldenBeetle.bornMethodical();
 
-        gameMap.at(24,10).addItem(dummyEgg);
+        // REQ1 creatures (impulsive personalities)
+        SpiritGoat impulsiveGoat = SpiritGoat.bornImpulsive();
+        OmenSheep impulsiveSheep = OmenSheep.bornImpulsive();
+        GoldenBeetle impulsiveBeetle = GoldenBeetle.bornImpulsive();
 
+        // Optional: Adaptive creatures for demonstration
+        SpiritGoat adaptiveGoat = SpiritGoat.bornAdaptive();
 
-        // Add a Spirit Goat (non-hostile; 50 hitpoints, symbol 'y')
-        SpiritGoat goat = new SpiritGoat();
-        gameMap.at(23, 14).addActor(goat);
+        // Place creatures in Limveld for testing
+        limveld.at(3, 3).addActor(methodicalGoat);
+        limveld.at(4, 4).addActor(impulsiveGoat);
+        limveld.at(6, 6).addActor(methodicalSheep);
+        limveld.at(7, 7).addActor(impulsiveSheep);
+        limveld.at(9, 9).addActor(methodicalBeetle);
+        limveld.at(10, 10).addActor(impulsiveBeetle);
+        limveld.at(12, 8).addActor(adaptiveGoat);
 
-        // Add an Omen Sheep (non-hostile; 75 hitpoints, symbol 'm')
-        OmenSheep sheep = new OmenSheep();
-        gameMap.at(23, 13).addActor(sheep);
-
-        // game setup
-        gameMap.at(24, 11).addItem(new Talisman());
+        // Game setup items
+        valley.at(24, 11).addItem(new Talisman());
 
         world.run();
 
@@ -119,8 +152,5 @@ public class Application {
                 exception.printStackTrace();
             }
         }
-
-
     }
 }
-

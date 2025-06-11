@@ -26,9 +26,7 @@ import game.items.Egg;
  *
  * modified_by: Jia Qian Chow
  */
-public class OmenSheep extends Actor implements Curable, LayEgg {
-    /** Controller that manages behaviors */
-    private final NPCController controller = new StandardNPCController();
+public class OmenSheep extends SentientCreature implements Curable, LayEgg {
 
     /** Timer counting down until the sheep disappears due to rot */
     private int rotTimer = 15;
@@ -40,23 +38,40 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
      * Constructor for OmenSheep.
      * Sets up wandering behavior and egg-laying behavior with 7-turn interval.
      */
-    public OmenSheep() {
-        super(("Omen Sheep " + ++sheepCounter), 'm', 75);
-        WanderBehaviour wb = new WanderBehaviour();
-        controller.addController(999, wb);
-        controller.addController(500, new LayEggBehaviour(this, new TurnBasedCondition<>(7, true)));
-        addCapability(Status.CURABLE);
+    public OmenSheep(CreaturePersonality personality) {
+        super(("Omen Sheep " + ++sheepCounter), 'm', 75, personality);
+
+        // Omen Sheep instincts
+        addInstinct(new WanderBehaviour());
+        addInstinct(new LayEggBehaviour(this, new TurnBasedCondition<>(7, true)));
+    }
+
+    public static OmenSheep bornMethodical() {
+        return new OmenSheep(new MethodicalPersonality());
+    }
+
+    public static OmenSheep bornImpulsive() {
+        return new OmenSheep(new ImpulsivePersonality());
+    }
+
+    public static OmenSheep bornAdaptive() {
+        return new OmenSheep(new AdaptivePersonality());
     }
 
 
+    /**
+     * Template method for subclasses to handle their lifecycle.
+     *
+     * @param map The game map
+     * @return true if the creature should continue living
+     */
     @Override
-    public Action playTurn(ActionList actions, Action last, GameMap map, Display display) {
+    protected boolean isAlive(GameMap map) {
         if (--rotTimer <= 0) {
             map.removeActor(this);
-            return new DoNothingAction();
+            return false;
         }
-        Action a = controller.getAction(this, map);
-        return (a != null) ? a : new DoNothingAction();
+        return true;
     }
 
     /**
@@ -109,7 +124,24 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
                 new Effect<>() {
                     @Override
                     public void apply(Location loc) {
-                        egg.spawnBaby(loc, new OmenSheep());
+
+                        OmenSheep baby;
+                        double random = Math.random();
+
+                        if (random < 0.7) {
+                            baby = OmenSheep.bornMethodical();     // 70% methodical (stable)
+                        } else if (random < 0.9) {
+                            baby = OmenSheep.bornImpulsive();      // 20% impulsive (wild)
+                        } else {
+                            baby = OmenSheep.bornAdaptive();       // 10% adaptive (rare)
+                        }
+
+                        egg.spawnBaby(loc, baby);
+
+                        // Optional: Display message about what hatched
+                        Display display = new Display();
+                        display.println("An " + baby.toString() + " has hatched from an egg!");
+
                     }
                 }
         ));
