@@ -2,6 +2,7 @@ package game.affection;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.StatusEffect;
 import edu.monash.fit2099.engine.positions.GameMap;
 
 
@@ -11,10 +12,10 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * getAction(...) → RadiantRevealAction each turn (with occasional healing).
  */
 public class LuminousState implements TrustState {
-    private final TrustManagerStatusEffect tm;
+    private final TrustManager tm;
     private int turnCounter = 0;
 
-    public LuminousState(TrustManagerStatusEffect tm) {
+    public LuminousState(TrustManager tm) {
         this.tm = tm;
     }
 
@@ -31,6 +32,6 @@ public class LuminousState implements TrustState {
         turnCounter++;
         // Every 5th turn, also heal the Farmer
         boolean needsHeal = (turnCounter % 5 == 0);
-        return new RadiantRevealAction(self, tm, farmer, needsHeal);
+        return new RadiantRevealAction(farmer, needsHeal);
     }
 }
