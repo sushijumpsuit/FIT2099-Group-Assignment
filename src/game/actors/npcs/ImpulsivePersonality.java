@@ -13,6 +13,7 @@ import java.util.Random;
  * When it fails, it doesn't try alternatives - it just accepts failure.
  * This is NOT an algorithm - it's a temperament and way of being.
  * Represents creatures that are spontaneous, unpredictable, and live in the moment.
+ * @author shanwuzhang
  */
 public class ImpulsivePersonality implements CreaturePersonality{
     private final Random random = new Random();

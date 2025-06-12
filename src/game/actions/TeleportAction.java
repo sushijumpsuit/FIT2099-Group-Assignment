@@ -5,6 +5,35 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 
+/**
+
+ * This action implements the actual teleportation mechanism for REQ1's
+ * travel system between Valley of Inheritree and Limveld.
+ *
+ * REQ1 Requirements Implemented:
+ * - "The player may decide to continue their journey to this new area"
+ * - "The player may also go back to the Valley from the Limveld"
+ * - Handles actor removal from source map and placement on destination map
+ *
+ * Key Design Features:
+ * - Safely handles inter-map actor movement
+ * - Provides clear user feedback about teleportation
+ * - Uses existing Action framework for consistency
+ * - Supports bidirectional travel between maps
+ *
+ * Integration with Engine:
+ * - Extends Action class for menu integration
+ * - Uses GameMap.removeActor() and Location.addActor() for safe movement
+ * - Provides hotkey support for easier map navigation
+ *
+ * Usage Context:
+ * This action is created by TeleportationCircle when a player approaches
+ * a teleportation circle. It handles the actual movement between maps.
+ *
+ * @author [Your Name]
+ * @see TeleportationCircle for the ground that creates these actions
+ * @see Action for the base action functionality
+ */
 public class TeleportAction extends Action {
 
     private Location destination;

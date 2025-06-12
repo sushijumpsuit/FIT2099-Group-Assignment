@@ -15,6 +15,7 @@ import java.util.Random;
  * It remembers what works and gradually favors successful instincts.
  * This is a personality that GROWS and EVOLVES - true object with state.
  * Represents intelligent creatures that learn and improve over time.
+ * @author shanwu zhang
  */
 public class AdaptivePersonality implements CreaturePersonality{
 

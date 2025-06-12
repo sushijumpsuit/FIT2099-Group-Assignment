@@ -7,7 +7,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * Represents a creature's personality - how it makes decisions and thinks
  *  which is an object with identity , state, and behaviour
  *  Each personality represents a different way of being and thinking
- *
+ * @author shanwu zhang
  */
 public interface CreaturePersonality {
     /**

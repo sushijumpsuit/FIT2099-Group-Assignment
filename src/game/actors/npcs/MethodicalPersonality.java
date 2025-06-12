@@ -4,6 +4,30 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 
+/**
+ *
+ * This class implements the "standard way" of behavior selection as mentioned in A3 REQ1.
+ * It represents creatures that prioritize behaviors in a systematic manner, continuing
+ * the approach from Assignments 1 and 2.
+ *
+ * REQ1 Requirement Context:
+ * "Some creature instances (spirit goats, omen sheep, and golden beetles) will continue
+ * to prioritize behaviour on a particular turn. However, some instances will instead
+ * choose a behaviour at random."
+ *
+ * This class handles the "prioritize behaviour" part - it goes through behaviors in order
+ * until finding a valid one to execute.
+ *
+ * Design Pattern: Strategy Pattern
+ * - CreaturePersonality is the strategy interface
+ * - MethodicalPersonality is one concrete strategy
+ * - SentientCreature uses the strategy to make decisions
+ *
+ * @author shanwu zhang
+ * @see ImpulsivePersonality for the random behavior selection implementation
+ * @see AdaptivePersonality for the learning-based behavior selection
+ * @see SentientCreature for the context that uses these personalities
+ */
 public class MethodicalPersonality implements CreaturePersonality{
 
     private int successfulActions = 0;
