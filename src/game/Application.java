@@ -14,6 +14,7 @@ import game.actors.Player;
 import game.actors.npcs.SpiritGoat;
 import game.actors.npcs.merchants.MerchantKale;
 import game.actors.npcs.merchants.Sellen;
+import game.affection.*;
 import game.grounds.*;
 import game.items.Seed;
 import game.items.Talisman;
@@ -81,7 +82,7 @@ public class Application {
             }
         }
 
-        Player player = new Player("Farmer", '@', 206, 2);
+        Player player = new Player("Farmer", '@', 206, 3);
         world.addPlayer(player, valley.at(15, 10));
 
 
@@ -95,7 +96,7 @@ public class Application {
         Guts guts = new Guts();
 
         valley.at(15, 11).addActor(sellen);
-        valley.at(15, 9).addActor(kale);
+        valley.at(15, 14).addActor(kale);
         valley.at(19, 9).addActor(guts);
 
         // Setup teleportation circles
@@ -134,6 +135,39 @@ public class Application {
 
         // Game setup items
         valley.at(24, 11).addItem(new Talisman());
+
+
+
+        HealthBread h = new HealthBread();
+        RunestoneShard r = new RunestoneShard();
+
+        BloodDrop b = new BloodDrop();
+
+        GiftBagEffect bag = GiftBagEffect.get(player);
+        for (int i = 0; i < 12; i++) {
+            Gift gift;
+            switch (i % 3) {
+                case 0:  gift = new HealthBread();       break;
+                case 1:  gift = new RunestoneShard();    break;
+                default: gift = new BloodDrop();         break;
+            }
+            boolean accepted = bag.giveGift(gift);
+            System.out.printf("Offering %-18s → %s\n",
+                    gift.getName(),
+                    accepted ? "accepted" : "dropped (bag full)"
+            );
+        }
+
+
+
+        TrustManagerStatusEffect tm = new TrustManagerStatusEffect();
+
+
+        Gleamheart gleam = new Gleamheart(player,tm);
+        valley.at(15,9).addActor(gleam);
+
+
+
 
         world.run();
 
