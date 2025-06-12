@@ -19,6 +19,13 @@ public class LuminousState implements TrustState {
         this.tm = tm;
     }
 
+
+    /**
+     * Returns to CuriousState if trust drops below 80.
+     *
+     * @param trust the current trust level
+     * @return the next state
+     */
     @Override
     public TrustState nextState(int trust) {
         if (trust < 80) {
@@ -27,6 +34,15 @@ public class LuminousState implements TrustState {
         return this;
     }
 
+
+    /**
+     * Performs a {@link RadiantRevealAction}, with healing every 5 turns.
+     *
+     * @param self   the actor performing the action (Gleamheart)
+     * @param map    the current game map
+     * @param farmer the player actor
+     * @return the selected action
+     */
     @Override
     public Action getAction(Actor self, GameMap map, Actor farmer) {
         turnCounter++;

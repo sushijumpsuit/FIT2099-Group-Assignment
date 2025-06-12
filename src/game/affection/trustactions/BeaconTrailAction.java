@@ -15,6 +15,13 @@ public class BeaconTrailAction extends Action {
     private final Actor gleam;
     private final Actor farmer;
 
+
+    /**
+     * Constructs a guiding movement action from Gleamheart.
+     *
+     * @param self   the Gleamheart actor
+     * @param farmer the player to guide
+     */
     public BeaconTrailAction(Actor self, Actor farmer) {
 
         this.gleam   = self;
@@ -22,6 +29,13 @@ public class BeaconTrailAction extends Action {
         this.farmer = farmer;
     }
 
+    /**
+     * Executes the action: Gleamheart leaves a light trail and moves closer to the farmer.
+     *
+     * @param actor the actor executing the action
+     * @param map   the current game map
+     * @return result message describing the outcome
+     */
     @Override
     public String execute(Actor actor, GameMap map) {
 
@@ -58,6 +72,10 @@ public class BeaconTrailAction extends Action {
         return gleam+ " wants to guide you but cannot find a path.";
     }
 
+    /**
+     * @param actor the viewing actor
+     * @return description for the game menu
+     */
     @Override
     public String menuDescription(Actor actor) {
         return gleam + " drifts onward, guiding you.";

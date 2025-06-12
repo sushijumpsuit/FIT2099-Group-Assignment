@@ -20,11 +20,27 @@ public class SkitterAwayAction extends Action {
     private  final Actor farmer;
     private final Random rand = new Random();
 
+
+    /**
+     * Constructs a fear-driven flee action.
+     *
+     * @param self   the fleeing actor (Gleamheart)
+     * @param farmer the player actor to flee from
+     */
     public SkitterAwayAction(Actor self, Actor farmer) {
         this.receiver   = self;
         this.farmer = farmer;
     }
 
+
+    /**
+     * Executes Gleamheart fleeing from the farmer.
+     * drop effects and selects a new location that increases distance.
+     *
+     * @param actor the actor performing the action
+     * @param map   the current game map
+     * @return result message describing movement
+     */
     @Override
     public String execute(Actor actor, GameMap map) {
         Location selfLoc   = map.locationOf(receiver);
@@ -64,6 +80,10 @@ public class SkitterAwayAction extends Action {
         return receiver + " skitters away erratically.";
     }
 
+    /**
+     * @param actor the actor viewing the action
+     * @return menu description string
+     */
     @Override
     public String menuDescription(Actor actor) {
         return receiver + " skitters away in fear.";

@@ -21,6 +21,13 @@ public class Gleamheart extends Actor {
 
     private Actor farmer;
 
+
+    /**
+     * Constructs a Gleamheart NPC with an initial trust state and a trust manager effect.
+     *
+     * @param farmer the player actor to interact with
+     * @param tm     the trust manager status effect instance
+     */
     public Gleamheart(Actor farmer,TrustManagerStatusEffect tm) {
         super("Gleamheart", 'G', 1);
 
@@ -34,6 +41,16 @@ public class Gleamheart extends Actor {
 
     }
 
+
+    /**
+     * Determines what actions the player may take when adjacent to Gleamheart,
+     * primarily offering gifts from their {@link GiftBagEffect}.
+     *
+     * @param other     the other actor (usually the player)
+     * @param direction direction of the other actor
+     * @param map       the game map
+     * @return a list of available actions (e.g. GiveGiftAction)
+     */
     @Override
     public ActionList allowableActions(Actor other, String direction, GameMap map) {
         ActionList list = super.allowableActions(other, direction, map);
@@ -50,7 +67,16 @@ public class Gleamheart extends Actor {
 
 
 
-
+    /**
+     * Called each game turn to determine Gleamheart's next behavior based on its trust state.
+     * Transitions between states, executes AI actions, and handles ticking trust decay.
+     *
+     * @param actions    list of other available actions
+     * @param last       the last action taken
+     * @param map        the current game map
+     * @param display    the display for printing messages
+     * @return the next action to be taken
+     */
     @Override
     public Action playTurn(ActionList actions, Action last, GameMap map, Display display) {
         // engine will call tick with correct signature
@@ -60,6 +86,9 @@ public class Gleamheart extends Actor {
     }
 
 
+    /**
+     * @return string representation showing current trust level
+     */
     @Override
     public String toString() {
         return super.toString() + " (trust: " + tm.getTrust() + "%)";

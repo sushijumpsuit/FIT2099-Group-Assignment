@@ -16,12 +16,28 @@ public class RadiantRevealAction extends Action {
     private final boolean doHeal;
     private final Random rand = new Random();
 
+
+
+    /**
+     * Constructs the reveal action.
+     *
+     * @param farmer  the actor to potentially heal
+     * @param doHeal  true if this turn should apply healing
+     */
     public RadiantRevealAction( Actor farmer, boolean doHeal) {
 
         this.farmer = farmer;
         this.doHeal = doHeal;
     }
 
+
+    /**
+     * Executes the radiant reveal. Displays lore and possibly heals the player.
+     *
+     * @param receiver the actor revealing lore (Gleamheart)
+     * @param map      the current game map
+     * @return result description
+     */
     @Override
     public String execute(Actor receiver, GameMap map) {
 
@@ -40,6 +56,10 @@ public class RadiantRevealAction extends Action {
         return result;
     }
 
+    /**
+     * @param actor the actor performing the action
+     * @return description for the game menu
+     */
     @Override
     public String menuDescription(Actor actor) {
         if (doHeal) {

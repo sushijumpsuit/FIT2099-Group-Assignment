@@ -33,9 +33,10 @@ public class TrustManagerStatusEffect extends StatusEffect implements TrustManag
 
 
 
-
     /**
-     * Record a new gift, apply its effect, and keep only the last 5 gifts.
+     * Records a gift: applies its effect, stores it, and evicts the oldest gift if over 5.
+     *
+     * @param gift the gift to process
      */
     public void recordGift(Gift gift) {
         gift.applyTo(this);
@@ -45,12 +46,21 @@ public class TrustManagerStatusEffect extends StatusEffect implements TrustManag
         }
     }
 
-    /** Adjust trust by delta, clamped to [0..100]. */
+
+    /**
+     * Adjusts trust by the given amount, clamped between 0 and 100.
+     *
+     * @param delta change in trust (can be positive or negative)
+     */
     public void changeTrust(int delta) {
         trust = Math.max(0, Math.min(100, trust + delta));
     }
 
-    /** Unlock a recipe by name. */
+    /**
+     * Unlocks a crafting recipe, stored by its name.
+     *
+     * @param recipe name of the recipe to unlock
+     */
     public void unlockRecipe(String recipe) {
         unlockedRecipes.add(recipe);
     }
@@ -58,8 +68,10 @@ public class TrustManagerStatusEffect extends StatusEffect implements TrustManag
 
 
     /**
-     * Called every turn by the engine (with location & actor).
-     * Decays trust by 5 every 10 turns.
+     * Invoked every game turn. Decreases trust by 5 every 10 turns.
+     *
+     * @param location actor's location
+     * @param actor    the actor who owns this status effect
      */
     @Override
     public void tick(Location location, Actor actor) {

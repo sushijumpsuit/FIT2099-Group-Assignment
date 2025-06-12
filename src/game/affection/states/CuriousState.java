@@ -12,10 +12,6 @@ import game.affection.trustactions.BeaconTrailAction;
  */
 public class CuriousState implements TrustState {
     private final TrustManager tm;
-    private int turnCounter = 0;
-    private static final int PAUSE_MIN = 3;
-    private static final int PAUSE_MAX = 4;
-
 
 
     public CuriousState(TrustManager tm) {
@@ -23,9 +19,10 @@ public class CuriousState implements TrustState {
     }
 
     /**
+     * Evaluates trust to determine the next appropriate state.
      *
-     * @param trust
-     * @return
+     * @param trust the current trust value
+     * @return the next state, possibly a new one
      */
     @Override
     public TrustState nextState(int trust) {
@@ -39,11 +36,12 @@ public class CuriousState implements TrustState {
     }
 
     /**
+     * Returns the {@link BeaconTrailAction} that guides the farmer each turn.
      *
-     * @param receiver
-     * @param map
-     * @param farmer
-     * @return
+     * @param receiver the actor performing the action (Gleamheart)
+     * @param map      the current game map
+     * @param farmer   the player actor
+     * @return the action to perform
      */
     @Override
     public Action getAction(Actor receiver, GameMap map, Actor farmer) {
