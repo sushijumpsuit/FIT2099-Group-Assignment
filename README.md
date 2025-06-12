@@ -90,13 +90,13 @@ Key Method:
 void applyTo(TrustManagerStatusEffect tm)
 ******************************************************************
 
-HealthSeed:
+HealthBread:
 
 
 Type: Concrete gift item
 
 
-Extends / Implements: Item, Gift
+Extends / Implements: Gift
 
 
 Role & Associations:
@@ -122,7 +122,7 @@ RunestoneShard:
 Type: Concrete gift item
 
 
-Extends / Implements: Item, Gift
+Extends / Implements: Gift
 
 
 Role & Associations:
@@ -146,7 +146,7 @@ BloodDrop:
 Type: Concrete gift item
 
 
-Extends / Implements: Item, Gift
+Extends / Implements: Gift
 
 
 Role & Associations:
