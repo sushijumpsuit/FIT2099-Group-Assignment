@@ -48,9 +48,10 @@ public class GoldenBeetle extends SentientCreature implements LayEgg, Edible {
 
         addCapability(Ability.FOLLOWABLE);
         // Golden Beetle instincts
+        addInstinct(new LayEggBehaviour(this, new TurnBasedCondition(5, true)));
         addInstinct(new FollowBehaviour());
         addInstinct(new WanderBehaviour());
-        addInstinct(new LayEggBehaviour(this, new TurnBasedCondition(5, true)));
+
     }
 
 
