@@ -1,15 +1,11 @@
-package game.utility;
+package game;
 
 import java.util.Arrays;
 import java.util.List;
 
-import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.npcs.GoldenBeetle;
 import game.actors.npcs.Guts;
@@ -18,13 +14,10 @@ import game.actors.Player;
 import game.actors.npcs.SpiritGoat;
 import game.actors.npcs.merchants.MerchantKale;
 import game.actors.npcs.merchants.Sellen;
-import game.conditions.AlwaysCondition;
-import game.conditions.TurnBasedCondition;
 import game.grounds.*;
-import game.interfaces.Effect;
-import game.items.Egg;
 import game.items.Seed;
 import game.items.Talisman;
+import game.utility.FancyMessage;
 
 /**
  * The main class to setup and run the game.
@@ -88,8 +81,7 @@ public class Application {
             }
         }
 
-        Player player = new Player("Farmer", '@', 206
-        );
+        Player player = new Player("Farmer", '@', 206, 2);
         world.addPlayer(player, valley.at(15, 10));
 
 
