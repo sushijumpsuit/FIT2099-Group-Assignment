@@ -12,6 +12,7 @@ import game.actors.npcs.Guts;
 import game.actors.npcs.OmenSheep;
 import game.actors.Player;
 import game.actors.npcs.SpiritGoat;
+import game.actors.npcs.bedofchaos.BedOfChaos;
 import game.actors.npcs.merchants.MerchantKale;
 import game.actors.npcs.merchants.Sellen;
 import game.affection.*;
@@ -137,6 +138,10 @@ public class Application {
         limveld.at(9, 9).addActor(methodicalBeetle);
         limveld.at(10, 10).addActor(impulsiveBeetle);
         limveld.at(12, 8).addActor(adaptiveGoat);
+
+        // REQ2 Bed Of Chaos
+        BedOfChaos bedOfChaos = new BedOfChaos();
+        limveld.at(5,10).addActor(bedOfChaos);
 
         // Game setup items
         valley.at(24, 11).addItem(new Talisman());
