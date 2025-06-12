@@ -10,8 +10,8 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * @author Jia Qian Chow
  */
 public abstract class TreePart {
-    protected int attackBonus;
-    protected String name;
+    private final int attackBonus;
+    private final String name;
 
     /**
      * Constructor for TreePart.
