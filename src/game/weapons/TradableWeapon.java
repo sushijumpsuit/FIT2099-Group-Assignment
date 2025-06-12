@@ -9,7 +9,7 @@ import game.actors.npcs.merchants.MerchantEffect;
 import game.actors.npcs.merchants.MerchantType;
 import game.enums.Status;
 import game.interfaces.Tradable;
-import game.effect.PurchaseEffect;
+import game.effect.Effect;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -24,7 +24,7 @@ import java.util.Set;
  */
 public abstract class TradableWeapon extends WeaponItem implements Tradable {
     private Map<MerchantType, MerchantEffect> merchantEffects = new HashMap<>();
-    private PurchaseEffect baseEffect;
+    private Effect baseEffect;
     private int defaultPrice;
 
     /**
@@ -39,7 +39,7 @@ public abstract class TradableWeapon extends WeaponItem implements Tradable {
      * @param baseEffect Effect that always occurs when this weapon is purchased
      */
     public TradableWeapon(String name, char displayChar, int damage, String verb, int hitRate,
-                          int defaultPrice, PurchaseEffect baseEffect) {
+                          int defaultPrice, Effect baseEffect) {
         super(name, displayChar, damage, verb, hitRate);
         this.defaultPrice = defaultPrice;
         this.baseEffect = baseEffect;
@@ -52,7 +52,7 @@ public abstract class TradableWeapon extends WeaponItem implements Tradable {
      * @param price Price when sold by this merchant
      * @param effect Effect to apply when purchased from this merchant
      */
-    protected void addMerchantEffect(MerchantType type, int price, PurchaseEffect effect){
+    protected void addMerchantEffect(MerchantType type, int price, Effect effect){
         merchantEffects.put(type, new MerchantEffect(price, effect));
     }
 

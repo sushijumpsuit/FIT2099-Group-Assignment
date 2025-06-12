@@ -1,8 +1,13 @@
 package game.weapons;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import game.actors.npcs.merchants.MerchantType;
-import game.effect.PurchaseEffects;
+import game.effect.ModifyAttributeEffect;
+import game.effect.ModifyMaxAttributeEffect;
+import game.effect.Effect;
+import game.effect.SpawnOmenSheepEffect;
 import game.interfaces.Tradable;
 
 /**
@@ -18,17 +23,49 @@ public class Katana extends TradableWeapon {
      * and Sellen-specific effects.
      */
     public Katana() {
-        super("Katana",'j',50, "hits", 60,
-                500, PurchaseEffects.damagerBuyer(25)); // damage per hit
-        addMerchantEffect(MerchantType.SELLEN,500,
-                PurchaseEffects.combine(
+        super(
+                "Katana",    // name
+                'j',         // display char
+                50,          // damage
+                "slashes",   // verb
+                60,          // hit rate (60%)
+                500,         // default price (runes)
+                // BASE EFFECT: hurt buyer by 25 HP immediately
+                new ModifyAttributeEffect(
+                        BaseActorAttributes.HEALTH,
+                        ActorAttributeOperations.DECREASE,
+                        25
+                )
+        );
 
-                        PurchaseEffects.spawnSheepNearSellen(),
-                        PurchaseEffects.healBuyer(10),
-                        PurchaseEffects.increaseMaxStamina(20)
-                ));
+        // Prepare the three “sub‐effects” that only occur when sold by SELLEN:
+        Effect heal10        = new ModifyAttributeEffect(
+                BaseActorAttributes.HEALTH,
+                ActorAttributeOperations.INCREASE,
+                10
+        );
+        Effect buffStamina20 = new ModifyMaxAttributeEffect(
+                BaseActorAttributes.STAMINA,
+                ActorAttributeOperations.INCREASE,
+                20
+        );
+        Effect spawnSheep    = new SpawnOmenSheepEffect();
 
-        // no other merchants sell Katana
+        // Create a CompositePurchaseEffect that runs those three in order:
+        CompositePurchaseEffect sellenOnlyEffects = new CompositePurchaseEffect(
+                heal10,
+                buffStamina20,
+                spawnSheep
+        );
+
+        // Register that “when Sellen sells at price=500, run all three.”
+        addMerchantEffect(
+                MerchantType.SELLEN,
+                500,
+                sellenOnlyEffects
+        );
+
+        // No other merchant may sell the Katana, so we don’t add any more.
     }
 
     /**

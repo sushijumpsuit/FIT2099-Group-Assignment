@@ -57,7 +57,7 @@ public class AttackBehaviour implements Behaviour {
      */
     private boolean matchesAll(Actor target, GameMap map) {
         for (Condition cond : conditions) {
-            if (!cond.test(target, map)) {
+            if (!cond.appliesTo(target, map.locationOf(target),map)) {
                 return false;
             }
         }

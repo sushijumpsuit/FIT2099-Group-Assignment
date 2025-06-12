@@ -2,7 +2,7 @@ package game.actors.npcs.merchants;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.effect.PurchaseEffect;
+import game.effect.Effect;
 
 /**
  * Represents an effect that occurs when an item is purchased from a specific merchant.
@@ -12,7 +12,7 @@ import game.effect.PurchaseEffect;
  */
 public class MerchantEffect {
     private int price;
-    private PurchaseEffect effect;
+    private Effect effect;
 
     /**
      * Constructor for a merchant effect.
@@ -20,7 +20,7 @@ public class MerchantEffect {
      * @param price The price of the item from this merchant
      * @param effect The effect to apply when purchased from this merchant
      */
-    public MerchantEffect(int price, PurchaseEffect effect){
+    public MerchantEffect(int price, Effect effect){
         this.price = price;
         this.effect = effect;
     }

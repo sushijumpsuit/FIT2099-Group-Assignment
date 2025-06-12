@@ -19,7 +19,7 @@ import java.util.Random;
  * Created by : OH QI HEN
  */
 public class MonologueHandler implements MonologueProvider {
-    private final List<Condition<Actor>> conds  = new ArrayList<>();
+    private final List<Condition> conds  = new ArrayList<>();
     private final List<List<String>>  lines  = new ArrayList<>();
     private final Random rng   = new Random();
 
@@ -29,7 +29,7 @@ public class MonologueHandler implements MonologueProvider {
      * @param cond  a predicate that tests the listener and map
      * @param ls one or more lines to speak if {@code cond} passes
      */
-    public void addMonologueBranch(Condition<Actor> cond, String... ls) {
+    public void addMonologueBranch(Condition cond, String... ls) {
         Objects.requireNonNull(cond);
         conds.add(cond);
         lines.add(List.of(ls));
@@ -47,7 +47,7 @@ public class MonologueHandler implements MonologueProvider {
     public String getMonologue(Actor farmer, GameMap map) {
         List<String> pool = new ArrayList<>();
         for (int i = 0; i < conds.size(); i++) {
-            if (conds.get(i).test(farmer, map)) {
+            if (conds.get(i).appliesTo(farmer,null, map)) {
                 pool.addAll(lines.get(i));
             }
         }

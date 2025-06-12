@@ -42,7 +42,7 @@ public class ReproduceBehaviour implements Behaviour {
     public Action getAction(Actor actor, GameMap map) {
         Location location = map.locationOf(actor);
 
-        if (condition.test(location, map)) {
+        if (condition.appliesTo(actor,location, map)) {
             return new ReproduceAction(fertileCreature);
         }
         return null;
