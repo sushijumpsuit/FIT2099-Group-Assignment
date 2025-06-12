@@ -1,7 +1,6 @@
-// file: game/affection/HealthSeed.java
 package game.affection;
 
-public class HealthBread implements Gift {
+public class HealthBread implements Gift  {
     @Override
     public void applyTo(TrustManagerStatusEffect tm) {
         tm.changeTrust(+30);
@@ -9,7 +8,7 @@ public class HealthBread implements Gift {
     }
 
     @Override
-    public String toString() {
+    public String getName() {
         return "Health Bread";
     }
 }

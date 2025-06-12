@@ -15,6 +15,8 @@ public class CuriousState implements TrustState {
     private static final int PAUSE_MIN = 3;
     private static final int PAUSE_MAX = 4;
 
+
+
     public CuriousState(TrustManager tm) {
         this.tm = tm;
     }
@@ -26,7 +28,7 @@ public class CuriousState implements TrustState {
      */
     @Override
     public TrustState nextState(int trust) {
-        if (trust < 50) {
+        if (trust < 20) {
             return new FrightenedState(tm);
         }
         if (trust >= 80) {
@@ -44,12 +46,8 @@ public class CuriousState implements TrustState {
      */
     @Override
     public Action getAction(Actor receiver, GameMap map, Actor farmer) {
-        turnCounter++;
-        // Every 3–4 turns, do nothing (→ null → DoNothing)
-        if (turnCounter >= PAUSE_MIN && (turnCounter % PAUSE_MAX) == 0) {
-            return null;
-        }
-        // Otherwise, show BeaconTrail
-        return new BeaconTrailAction(receiver, farmer);
+
+        // Otherwise drift
+        return new BeaconTrailAction(receiver,farmer);
     }
 }

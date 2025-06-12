@@ -1,6 +1,8 @@
 package game.affection;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Deque;
 
 /** Bounded FIFO implementation of GiftBagInterface. */
@@ -19,6 +21,7 @@ public class BoundedGiftBag implements GiftBagInterface {
         return true;
     }
 
+
     @Override
     public Gift retrieve() {
         return queue.pollFirst();
@@ -32,5 +35,17 @@ public class BoundedGiftBag implements GiftBagInterface {
     @Override
     public int size() {
         return queue.size();
+    }
+
+    @Override
+    public Collection<Gift> peekAll() {
+
+        return new ArrayList<>(queue);
+    }
+
+
+    @Override
+    public boolean remove(Gift gift) {
+        return queue.remove(gift);
     }
 }

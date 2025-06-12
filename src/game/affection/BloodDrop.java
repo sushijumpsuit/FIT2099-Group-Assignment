@@ -1,4 +1,3 @@
-
 package game.affection;
 
 public class BloodDrop implements Gift {
@@ -10,7 +9,7 @@ public class BloodDrop implements Gift {
 
 
     @Override
-    public String toString() {
+    public String getName() {
         return "Blood Drop";
     }
 }

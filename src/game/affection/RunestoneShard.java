@@ -8,7 +8,7 @@ public class RunestoneShard implements Gift {
     }
 
     @Override
-    public String toString() {
+    public String getName() {
         return "Runestone Shard";
     }
 }
