@@ -1,4 +1,4 @@
-package game.affection;
+package game.affection.states;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;

@@ -1,9 +1,10 @@
-package game.affection;
+package game.affection.states;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.StatusEffect;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.affection.TrustManager;
+import game.affection.trustactions.BeaconTrailAction;
 
 /**
  * Active whenever 50 ≤ trust < 80. On nextState, switch if trust out of [50,80).

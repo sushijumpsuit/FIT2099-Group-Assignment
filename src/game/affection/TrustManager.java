@@ -3,6 +3,7 @@ package game.affection;
 
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.actors.Actor;
+import game.affection.gifts.Gift;
 
 public interface TrustManager {
     int  getTrust();

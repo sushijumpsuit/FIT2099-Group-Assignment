@@ -1,6 +1,9 @@
-package game.affection;
+package game.affection.gifts;
 
-public class HealthBread implements Gift  {
+import game.affection.TrustManagerStatusEffect;
+import game.affection.gifts.Gift;
+
+public class HealthBread implements Gift {
     @Override
     public void applyTo(TrustManagerStatusEffect tm) {
         tm.changeTrust(+30);

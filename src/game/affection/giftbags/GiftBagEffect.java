@@ -1,14 +1,13 @@
-package game.affection;
+package game.affection.giftbags;
 
 import edu.monash.fit2099.engine.actors.StatusEffect;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
+import game.affection.gifts.Gift;
 
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Map;
-import java.util.Queue;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**

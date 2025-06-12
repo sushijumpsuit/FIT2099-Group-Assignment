@@ -3,9 +3,9 @@ package game.affection;
 import edu.monash.fit2099.engine.actors.StatusEffect;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
+import game.affection.gifts.Gift;
 
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Tracks Gleamheart’s trust (0–100), remembers the last 5 Gift objects,

@@ -3,9 +3,13 @@ package game.affection;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.Action;
-import edu.monash.fit2099.engine.actors.StatusEffect;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.affection.giftbags.GiftBagEffect;
+import game.affection.gifts.Gift;
+import game.affection.states.CuriousState;
+import game.affection.states.TrustState;
+import game.affection.trustactions.GiveGiftAction;
 
 
 /**
@@ -13,7 +17,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
  */
 public class Gleamheart extends Actor {
     private final TrustManager tm ;
-    private TrustState  state ;
+    private TrustState state ;
 
     private Actor farmer;
 

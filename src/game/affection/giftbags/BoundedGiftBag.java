@@ -1,4 +1,6 @@
-package game.affection;
+package game.affection.giftbags;
+
+import game.affection.gifts.Gift;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;

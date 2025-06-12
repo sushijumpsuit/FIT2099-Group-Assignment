@@ -1,4 +1,7 @@
-package game.affection;
+package game.affection.gifts;
+
+import game.affection.TrustManagerStatusEffect;
+import game.affection.gifts.Gift;
 
 public class RunestoneShard implements Gift {
     @Override

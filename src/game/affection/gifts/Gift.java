@@ -1,5 +1,7 @@
-package game.affection;
+package game.affection.gifts;
 
+
+import game.affection.TrustManagerStatusEffect;
 
 public interface Gift {
     /** Apply this gift’s effect to the TrustManager. */

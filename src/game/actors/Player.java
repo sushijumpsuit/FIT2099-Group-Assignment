@@ -8,7 +8,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
-import game.affection.GiftBagEffect;
+import game.affection.giftbags.GiftBagEffect;
 import game.enums.Ability;
 import game.utility.FancyMessage;
 import game.enums.Status;

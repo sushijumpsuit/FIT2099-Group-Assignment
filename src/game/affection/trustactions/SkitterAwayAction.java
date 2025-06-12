@@ -1,9 +1,11 @@
-package game.affection;
+package game.affection.trustactions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.affection.trusteffects.HeartbeatPulseEffect;
+import game.affection.trusteffects.LightTrailEffect;
 
 
 import java.util.*;
