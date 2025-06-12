@@ -106,7 +106,8 @@ public class Application {
         limveld.at(5, 5).setGround(limveldPortal);
 
         valleyPortal.setDestination(limveld.at(5, 5), "Limveld");
-        limveldPortal.setDestination(valley.at(25, 10), "Valley");
+        // return back to the "A"
+        limveldPortal.setDestination(valley.at(17, 10), "Valley");
 
         // REQ1: Create creatures with different personalities
         // A2-style creatures (methodical personalities)

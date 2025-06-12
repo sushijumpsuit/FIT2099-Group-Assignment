@@ -41,8 +41,9 @@ public class OmenSheep extends SentientCreature implements Curable, LayEgg {
         super(("Omen Sheep " + ++sheepCounter), 'm', 75, personality);
 
         // Omen Sheep instincts
-        addInstinct(new WanderBehaviour());
         addInstinct(new LayEggBehaviour(this, new TurnBasedCondition(7, true)));
+        addInstinct(new WanderBehaviour());
+
     }
 
     public static OmenSheep bornMethodical() {
