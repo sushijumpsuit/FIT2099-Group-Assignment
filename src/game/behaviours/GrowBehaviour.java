@@ -16,11 +16,25 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class GrowBehaviour implements Behaviour {
+/**
+ * Behaviour enabling growing actors to grow.
+ *
+ * @author Jia Qian Chow
+ */
+ public class GrowBehaviour implements Behaviour {
 
+    /** Only actors who grow can perform GrowBehaviour */
     private final Growing growingActor;
+
+    /** Collection of behaviour activation conditions */
     private final List<Condition> conditions;
 
+    /**
+     * GrowBehaviour constructor
+     *
+     * @param actor actor who grows
+     * @param conditions conditions that determine growBehaviour activation
+     */
     public GrowBehaviour (Growing actor, Condition... conditions) {
         this.growingActor = actor;
         if (conditions.length == 0) {
@@ -28,6 +42,14 @@ public class GrowBehaviour implements Behaviour {
         }
         this.conditions = new ArrayList<>(Arrays.asList(conditions));
     }
+
+    /**
+     * Provides growth action if conditions are met.
+     *
+     * @param actor the actor that might grow
+     * @param map the game map
+     * @return GrowAction if actor can grow, null otherwise
+     */
     @Override
     public Action getAction(Actor actor, GameMap map) {
         Location here = map.locationOf(actor);
@@ -38,9 +60,10 @@ public class GrowBehaviour implements Behaviour {
     }
 
     /**
+     * Check if every single behaviour activation conditions are met.
      *
-     * @param target
-     * @param map
+     * @param target actor that might grow
+     * @param map the game map
      * @return true if every condition returns true otherwise  false
      */
     private boolean matchesAll(Actor target, GameMap map) {
