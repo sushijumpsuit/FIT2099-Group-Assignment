@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 /**
  * A PurchaseEffect that changes one of the Actor’s integer attributes
  * (e.g. HEALTH, STAMINA) by a fixed amount, either increasing or decreasing.
+ * @author shanwu zhang
  */
 public class ModifyAttributeEffect implements Effect {
     private final BaseActorAttributes attribute;           // e.g. BaseActorAttributes.HEALTH

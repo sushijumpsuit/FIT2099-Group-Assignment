@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 /**
  * A PurchaseEffect that changes the Actor’s *maximum* value of an attribute
  * (e.g. max HEALTH or max STAMINA).
+ * @author shanwu zhang
  */
 public class ModifyMaxAttributeEffect implements Effect {
     private final BaseActorAttributes attribute;

@@ -30,9 +30,7 @@ import edu.monash.fit2099.engine.positions.Location;
  * This action is created by TeleportationCircle when a player approaches
  * a teleportation circle. It handles the actual movement between maps.
  *
- * @author [Your Name]
- * @see TeleportationCircle for the ground that creates these actions
- * @see Action for the base action functionality
+ * @author shanwu
  */
 public class TeleportAction extends Action {
 
