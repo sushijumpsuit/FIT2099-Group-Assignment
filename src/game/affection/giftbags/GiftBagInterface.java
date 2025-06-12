@@ -7,12 +7,7 @@ import java.util.Collection;
 /** A simple FIFO bag for holding gifts. */
 public interface GiftBagInterface {
 
-    /**
-     *
-     *
-     * @param gift
-     * @return
-     */
+
     boolean store(Gift gift);
 
 
@@ -22,17 +17,9 @@ public interface GiftBagInterface {
     int size();
 
 
-    /**
-     *
-     * @return
-     */
     Collection<Gift> peekAll();
 
-    /**
-     *
-     * @param gift
-     * @return
-     */
+
     boolean remove(Gift gift);
 
 
