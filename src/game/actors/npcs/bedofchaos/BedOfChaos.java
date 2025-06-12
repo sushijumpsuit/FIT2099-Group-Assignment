@@ -144,7 +144,7 @@ public class BedOfChaos extends Actor implements Growing {
         display.println(this + " is growing...");
         display.println("It grows a " + newPart);
         newGrowth.add(newPart);
-        // enable existing part to perform special effect if any (e.g. healing)
+        // enable new-grown part from boss itself to perform special effect if any (e.g. healing)
         String output = newPart.performSpecialAction(this, map);
         if (output != null) {
             display.println(output);
@@ -166,7 +166,8 @@ public class BedOfChaos extends Actor implements Growing {
                 newGrowth.add(grown);
                 display.println("It grows a " + grown);
 
-                // enable the new-grown part to perform special effect if any (e.g. healing)
+                // enable the new-grown part from existing part to perform
+                // special effect if any (e.g. healing)
                 String newGrownOutput = grown.performSpecialAction(this, map);
 
                 if (newGrownOutput != null) {
