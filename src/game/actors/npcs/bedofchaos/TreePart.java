@@ -10,8 +10,8 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * @author Jia Qian Chow
  */
 public abstract class TreePart {
-    protected int attackBonus;
-    protected String name;
+    protected final int attackBonus;
+    protected final String name;
 
     /**
      * Constructor for TreePart.
@@ -47,9 +47,10 @@ public abstract class TreePart {
      *
      * @param boss The Bed of Chaos boss
      * @param map The game map
-     * @return A description of what this part did, or null if nothing
+     * @return A description of what this part did,
+     *         return null by default indicating that the part has no special action
      */
-    public abstract String performSpecialAction(Actor boss, GameMap map);
+    public String performSpecialAction(Actor boss, GameMap map) { return null; }
 
     /**
      * Creates a new tree part when this part grows.
