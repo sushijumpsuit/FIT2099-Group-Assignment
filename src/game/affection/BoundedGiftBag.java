@@ -23,8 +23,8 @@ public class BoundedGiftBag implements GiftBagInterface {
 
 
     @Override
-    public Gift retrieve() {
-        return queue.pollFirst();
+    public void retrieve() {
+        queue.pollFirst();
     }
 
     @Override
