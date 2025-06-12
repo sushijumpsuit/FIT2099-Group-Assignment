@@ -40,8 +40,5 @@ public class TeleportAction extends Action {
         return actor + " teleports to " + destinationName;
     }
 
-    @Override
-    public String hotkey() {
-        return "t"; // for better selection when display
-    }
+
 }
