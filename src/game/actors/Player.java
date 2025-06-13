@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
+import game.affection.giftbags.GiftBagEffect;
 import game.enums.Ability;
 import game.utility.FancyMessage;
 import game.enums.Status;
@@ -28,7 +29,7 @@ public class Player extends Actor {
      * @param displayChar the character representing farmer in the game
      * @param hitPoints the farmer's health points
      */
-    public Player(String name, char displayChar, int hitPoints) {
+    public Player(String name, char displayChar, int hitPoints,int giftCapacity) {
         super(name, displayChar, hitPoints);
         // Give the player 200 stamina via the attribute system:
         addAttribute(BaseActorAttributes.STAMINA, new BaseActorAttribute(200));
@@ -36,6 +37,10 @@ public class Player extends Actor {
         addCapability(Status.HOSTILE_TO_ENEMY);
         addCapability(Ability.CAN_EAT);
         addCapability(Ability.LISTENER);
+
+
+        GiftBagEffect bag = new GiftBagEffect(this, giftCapacity);
+        addStatusEffect(bag);
     }
 
     @Override

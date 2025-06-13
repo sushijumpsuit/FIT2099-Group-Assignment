@@ -3,8 +3,8 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.conditions.BalanceCondition;
-import game.enums.Comparison;
+import edu.monash.fit2099.engine.positions.Location;
+import game.conditions.BalanceBelowCondition;
 import game.interfaces.Tradable;
 
 /**
@@ -40,7 +40,8 @@ public class BuyAction extends Action {
     public String execute(Actor buyer, GameMap map) {
         int price = weapon.getPrice(seller);
 
-        if(new BalanceCondition(Comparison.LESS_THAN,price).test(buyer,map)){
+        Location locActor = map.locationOf(buyer);
+        if(new BalanceBelowCondition(price).appliesTo(buyer,locActor, map)){
             return buyer + " doesn't have enough runes to buy" + weapon;
         }
 

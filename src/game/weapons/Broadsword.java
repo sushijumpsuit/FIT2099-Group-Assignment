@@ -1,7 +1,10 @@
 package game.weapons;
 
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import game.actors.npcs.merchants.MerchantType;
-import game.effect.PurchaseEffects;
+import game.effect.ModifyAttributeEffect;
+import game.effect.ModifyMaxAttributeEffect;
 import game.interfaces.Tradable;
 
 /**
@@ -17,19 +20,45 @@ public class Broadsword extends TradableWeapon {
      * and merchant-specific effects.
      */
     public Broadsword() {
-        super("Broadsword", 'b',30, "slashes", 50,
-                100, PurchaseEffects.healBuyer(10));
-
-        addMerchantEffect(MerchantType.SELLEN, 100, PurchaseEffects.increaseMaxHealth(20));
-
-        addMerchantEffect(MerchantType.KALE,150, PurchaseEffects.increaseMaxStamina(30));
+        super(
+                "Broadsword",
+                'b',
+                30,
+                "slashes",
+                50,
+                100,
+                // Base effect: heal the buyer by 10 HP
+                new ModifyAttributeEffect(
+                        BaseActorAttributes.HEALTH,
+                        ActorAttributeOperations.INCREASE,
+                        10
+                )
+        );
+        addMerchantEffect(
+                MerchantType.SELLEN,
+                100,
+                new ModifyMaxAttributeEffect(
+                        BaseActorAttributes.HEALTH,
+                        ActorAttributeOperations.INCREASE,
+                        20
+                )
+        );
+        // Kale’s override: price 150, buff max stamina +30
+        addMerchantEffect(
+                MerchantType.KALE,
+                150,
+                new ModifyMaxAttributeEffect(
+                        BaseActorAttributes.STAMINA,
+                        ActorAttributeOperations.INCREASE,
+                        30
+                )
+        );
     }
-
-    /**
-     * Creates a new instance of Broadsword.
-     *
-     * @return A new Broadsword instance
-     */
+        /**
+         * Creates a new instance of Broadsword.
+         *
+         * @return A new Broadsword instance
+         */
     @Override
     public Tradable createCopy() {
         return new Broadsword();

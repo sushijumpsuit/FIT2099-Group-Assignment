@@ -1,34 +1,31 @@
 package game.actors.npcs;
+
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actions.*;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.*;
 import edu.monash.fit2099.engine.displays.Display;
+
 import game.actions.AttackAction;
 import game.actions.CureAction;
+
 import game.actors.LayEgg;
 import game.behaviours.LayEggBehaviour;
 import game.behaviours.WanderBehaviour;
-import game.conditions.AlwaysCondition;
-import game.conditions.ConditionEffectTrigger;
 import game.conditions.TurnBasedCondition;
 import game.enums.Status;
 import game.grounds.Inheritree;
 import game.interfaces.Curable;
-import game.interfaces.Effect;
 import game.items.Egg;
+import game.items.OmenSheepEggRule;
 
 /**
- * Represents an Omen Sheep, a creature that can lay eggs and be cured of rot.
- * Omen Sheep have a limited lifetime (rot timer) and lay eggs every 7 turns.
- * When cured, they create Inheritrees in surrounding locations.
- *
- * modified_by: Jia Qian Chow
+ * Omen Sheep:
+ *  • 75 HP, rotTimer=15 → if hits zero on its own turn, it disappears.
+ *  • Wanders by default; every 7 turns → LayEggBehaviour(this, 7-tick).
+ *  • Cured by TALISMAN: turns adjacent ground into Inheritree & reset rotTimer.
+ *  • layEgg() returns an Egg configured with OmenSheepEggRule.
  */
-public class OmenSheep extends Actor implements Curable, LayEgg {
-    /** Controller that manages behaviors */
-    private final NPCController controller = new StandardNPCController();
+public class OmenSheep extends SentientCreature implements Curable, LayEgg {
 
     /** Timer counting down until the sheep disappears due to rot */
     private int rotTimer = 15;
@@ -40,23 +37,41 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
      * Constructor for OmenSheep.
      * Sets up wandering behavior and egg-laying behavior with 7-turn interval.
      */
-    public OmenSheep() {
-        super(("Omen Sheep " + ++sheepCounter), 'm', 75);
-        WanderBehaviour wb = new WanderBehaviour();
-        controller.addController(999, wb);
-        controller.addController(500, new LayEggBehaviour(this, new TurnBasedCondition<>(7, true)));
-        addCapability(Status.CURABLE);
+    public OmenSheep(CreaturePersonality personality) {
+        super(("Omen Sheep " + ++sheepCounter), 'm', 75, personality);
+
+        // Omen Sheep instincts
+        addInstinct(new LayEggBehaviour(this, new TurnBasedCondition(7, true)));
+        addInstinct(new WanderBehaviour());
+
+    }
+
+    public static OmenSheep bornMethodical() {
+        return new OmenSheep(new MethodicalPersonality());
+    }
+
+    public static OmenSheep bornImpulsive() {
+        return new OmenSheep(new ImpulsivePersonality());
+    }
+
+    public static OmenSheep bornAdaptive() {
+        return new OmenSheep(new AdaptivePersonality());
     }
 
 
+    /**
+     * Template method for subclasses to handle their lifecycle.
+     *
+     * @param map The game map
+     * @return true if the creature should continue living
+     */
     @Override
-    public Action playTurn(ActionList actions, Action last, GameMap map, Display display) {
+    protected boolean isAlive(GameMap map) {
         if (--rotTimer <= 0) {
             map.removeActor(this);
-            return new DoNothingAction();
+            return false;
         }
-        Action a = controller.getAction(this, map);
-        return (a != null) ? a : new DoNothingAction();
+        return true;
     }
 
     /**
@@ -73,18 +88,16 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
         for (Exit e : here.getExits()) {
             e.getDestination().setGround(new Inheritree());
         }
+        rotTimer = 15;
         return "Omen Sheep’s rot replaced with Inheritrees!";
     }
 
     @Override
     public ActionList allowableActions(Actor other, String dir, GameMap map) {
         ActionList list = super.allowableActions(other, dir, map);
-
         if (other.hasCapability(Status.TALISMAN)) {
             list.add(new CureAction(this, dir));
         }
-
-        // 3) If they’re hostile, offer attack:
         if (other.hasCapability(Status.HOSTILE_TO_ENEMY)) {
             list.add(new AttackAction(this, dir));
         }
@@ -99,36 +112,10 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
      */
     @Override
     public Egg layEgg() {
-
         Egg egg = new Egg("Omen Sheep Egg");
-        int healthBoost = 10;
-
-        // 1) hatch after 3 turns on the ground
-        egg.addHatchRule(new ConditionEffectTrigger<>(
-                new TurnBasedCondition<>(3, false),
-                new Effect<>() {
-                    @Override
-                    public void apply(Location loc) {
-                        egg.spawnBaby(loc, new OmenSheep());
-                    }
-                }
-        ));
-
-        // 2) eaten from inventory: +10 max HP
-        egg.addEatRule(new ConditionEffectTrigger<>(
-                new AlwaysCondition(),
-                new Effect<>() {
-                    @Override
-                    public void apply(Actor eater) {
-                        eater.modifyAttributeMaximum(
-                                BaseActorAttributes.HEALTH,
-                                ActorAttributeOperations.INCREASE,
-                                healthBoost
-                        );
-                    }
-                }
-        ));
-
+        OmenSheepEggRule rule = new OmenSheepEggRule();
+        egg.addHatchRule(rule);
+        egg.addEatRule(rule);
         return egg;
     }
 
@@ -139,6 +126,6 @@ public class OmenSheep extends Actor implements Curable, LayEgg {
      */
     @Override
     public String toString() {
-        return super.toString() + " with " + rotTimer + " lives left ";
+        return super.toString() + " (rotTimer=" + rotTimer + ")";
     }
 }
