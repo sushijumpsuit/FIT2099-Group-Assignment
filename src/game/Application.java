@@ -112,7 +112,6 @@ public class Application {
         valley.at(17, 10).setGround(valleyPortal);
         limveld.at(5, 5).setGround(limveldPortal);
 
-        valleyPortal.setDestination(limveld.at(2, 2), "Travel to Limveld North");
         valleyPortal.setDestination(limveld.at(5, 5), "Limveld");
         // return back to the "A"
         limveldPortal.setDestination(valley.at(17, 10), "Valley");
